@@ -14,6 +14,10 @@
   var APP = CFG.app || "faculty-app";
   var SFX = "." + APP;
   var TK = "m3go.acc" + SFX, DK = "m3go.dev" + SFX, RQ = "m3go.req" + SFX, OWN = "m3go.own" + SFX;
+  /* the screen that says where the app now lives. Per app, like every other key here, and written
+     only when تمام is pressed - so a device that was already activated before this screen existed
+     still meets it once, and a device that has pressed it never meets it again. */
+  var WELC = "m3go.welc" + SFX;
   var SUB = "التطبيق ده خاص. اطلب إذن الدخول وهيوصل لصاحب التطبيق، وأول ما يوافق هيفتح.";
   var T = { title: "Faculty of Radiology Level 2", sub: SUB };
 
@@ -147,15 +151,17 @@
         + '<button id="m3gok">افتح</button>';
       b.querySelector("#m3gok").onclick = tryCode;
       b.querySelector("#m3gcode").focus();
-    } else if (state === "accepted" || state === "accepted-code") {
-      /* The approval has landed, and the app still does not open: he presses تمام first. The point
-         is the two lines he reads here - where the app will be from now on, and that it needs no
-         connection - because that is what stops the next message asking where it went. */
-      var first = state === "accepted" ? "تم قبول طلبك ✅" : "الكود صح ✅";
-      b.innerHTML = '<p class="ok">' + first + '</p>'
+    } else if (state === "accepted" || state === "accepted-code" || state === "accepted-welcome") {
+      /* The door has opened, and the app still does not: تمام comes first. Three ways in, one body:
+         a request he just approved, a code someone typed, and a device that was already activated
+         before this screen existed - that last one gets no first line, because nothing was just
+         accepted and it would be a lie to say so. */
+      var first = state === "accepted" ? "تم قبول طلبك ✅"
+                : (state === "accepted-code" ? "الكود صح ✅" : "");
+      b.innerHTML = (first ? '<p class="ok">' + first + '</p>' : '')
         + '<p>مش محتاج تفتح التطبيق من اللينك تاني — هتلاقيه على الشاشة عادي زي أي تطبيق، وبيشتغل من غير نت خالص.</p>'
         + '<button id="m3gdone">تمام</button>';
-      b.querySelector("#m3gdone").onclick = function () { unlock(pendingTok); };
+      b.querySelector("#m3gdone").onclick = function () { ls(WELC, "1"); unlock(pendingTok); };
       var foot = wrap.querySelector(".small");
       if (foot) foot.style.display = "none";
       return;
@@ -178,7 +184,10 @@
 
   function accepted(kind, tok) {
     pendingTok = tok || "";
-    show(kind === "code" ? "accepted-code" : "accepted");
+    /* the page behind stays hidden, not merely covered: a device that was activated before this
+       screen existed never had the lock class put on, and the screen must hold it out either way */
+    if (host.className.indexOf("m3lock") < 0) host.className += " m3lock";
+    show(kind === "code" ? "accepted-code" : (kind === "welcome" ? "accepted-welcome" : "accepted"));
   }
 
   function tryCode() {
@@ -228,10 +237,13 @@
 
   /* the order that keeps him out of trouble: an owner code or a token opens at once, with no
      network involved; only a device that has neither is asked for anything */
-  if (ls(OWN) === "1") { unlock(); return; }
+  if (ls(OWN) === "1") {
+    if (ls(WELC) === "1") { unlock(); } else { accepted("welcome"); }
+    return;
+  }
   var tok = ls(TK);
   if (tok) {
-    unlock();
+    if (ls(WELC) === "1") { unlock(); } else { accepted("welcome"); }
     post("/check", { tok: tok, dev: dev(), app: APP }).then(function (r) {
       if (r && r.status === "no") { ls(TK, ""); host.className += " m3lock"; show("form"); }
     }).catch(function () {});
