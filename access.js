@@ -183,11 +183,39 @@
   var pendingTok = "";
 
   function accepted(kind, tok) {
+    if (kind === "welcome") { welcomeCard(); return; }
     pendingTok = tok || "";
     /* the page behind stays hidden, not merely covered: a device that was activated before this
        screen existed never had the lock class put on, and the screen must hold it out either way */
     if (host.className.indexOf("m3lock") < 0) host.className += " m3lock";
     show(kind === "code" ? "accepted-code" : (kind === "welcome" ? "accepted-welcome" : "accepted"));
+  }
+
+  /* The card an already-activated device meets: the app stays visible behind it, dimmed, and the
+     card holds every tap until تمام. Full screens are for people who have never been inside; this
+     one is a note on top of an app they already use, so it looks like the app's own sheets rather
+     than like the gate. */
+  function welcomeCard() {
+    pendingTok = "";
+    if (wrap) { wrap.remove(); wrap = null; }
+    wrap = document.createElement("div");
+    wrap.id = "m3gw";
+    wrap.innerHTML = '<div class="m3wc">'
+      + '<p>مش محتاج تفتح التطبيق من اللينك تاني — هتلاقيه على الشاشة عادي زي أي تطبيق، وبيشتغل من غير نت خالص.</p>'
+      + '<button id="m3gdone">تمام</button></div>';
+    document.head.appendChild(cardCss());
+    host.appendChild(wrap);
+    wrap.querySelector("#m3gdone").onclick = function () { ls(WELC, "1"); unlock(""); };
+  }
+
+  function cardCss() {
+    var s = document.createElement("style");
+    s.textContent = "#m3gw{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(6,4,16,.62);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;direction:rtl}"
+      + "#m3gw *{box-sizing:border-box}"
+      + "#m3gw .m3wc{width:100%;max-width:330px;background:#1a1230;border:1px solid rgba(167,139,250,.28);border-radius:22px;padding:22px 18px 16px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.55)}"
+      + "#m3gw p{font-size:14px;line-height:1.85;color:#e9e5ff;margin:0 0 16px}"
+      + "#m3gw button{width:100%;padding:13px;border:0;border-radius:14px;background:#7c3aed;color:#fff;font:inherit;font-weight:700;font-size:15px}";
+    return s;
   }
 
   function tryCode() {
