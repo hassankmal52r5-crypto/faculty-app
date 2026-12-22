@@ -130,6 +130,8 @@
     }
     var b = wrap.querySelector("#m3gb"), m = wrap.querySelector("#m3gm");
     m.className = "msg"; m.textContent = "";
+    var foot0 = wrap.querySelector(".small");
+    if (foot0) foot0.style.display = "";
     if (state === "form") {
       b.innerHTML = '<p>' + T.sub + '</p>'
         + '<input id="m3gn" placeholder="اسمك" autocomplete="name">'
@@ -145,6 +147,18 @@
         + '<button id="m3gok">افتح</button>';
       b.querySelector("#m3gok").onclick = tryCode;
       b.querySelector("#m3gcode").focus();
+    } else if (state === "accepted" || state === "accepted-code") {
+      /* The approval has landed, and the app still does not open: he presses تمام first. The point
+         is the two lines he reads here - where the app will be from now on, and that it needs no
+         connection - because that is what stops the next message asking where it went. */
+      var first = state === "accepted" ? "تم قبول طلبك ✅" : "الكود صح ✅";
+      b.innerHTML = '<p class="ok">' + first + '</p>'
+        + '<p>مش محتاج تفتح التطبيق من اللينك تاني — هتلاقيه على الشاشة عادي زي أي تطبيق، وبيشتغل من غير نت خالص.</p>'
+        + '<button id="m3gdone">تمام</button>';
+      b.querySelector("#m3gdone").onclick = function () { unlock(pendingTok); };
+      var foot = wrap.querySelector(".small");
+      if (foot) foot.style.display = "none";
+      return;
     } else if (state === "wait") {
       b.innerHTML = '<p class="ok">تم إرسال الطلب ✅<br>مستني موافقة صاحب التطبيق. الصفحة هتفتح لوحدها أول ما يوافق.</p>';
     } else if (state === "denied") {
@@ -159,10 +173,18 @@
     }
   }
 
+  /* the token is held until تمام is pressed, so nothing opens behind the screen */
+  var pendingTok = "";
+
+  function accepted(kind, tok) {
+    pendingTok = tok || "";
+    show(kind === "code" ? "accepted-code" : "accepted");
+  }
+
   function tryCode() {
     var v = wrap.querySelector("#m3gcode").value;
     var m = wrap.querySelector("#m3gm");
-    if (codeOk(v)) { ls(OWN, "1"); unlock(); return; }
+    if (codeOk(v)) { ls(OWN, "1"); accepted("code"); return; }
     m.textContent = "الكود مش صح";
   }
 
@@ -175,7 +197,7 @@
     btn.disabled = true; btn.textContent = "بيتبعت…";
     post("/req", { name: n, note: why, dev: dev(), app: APP }).then(function (r) {
       if (r && r.id) { ls(RQ, r.id); show("wait"); poll(); }
-      else if (r && r.status === "approved" && r.tok) { unlock(r.tok); }
+      else if (r && r.status === "approved" && r.tok) { accepted("req", r.tok); }
       else { btn.disabled = false; btn.textContent = "اطلب الدخول"; m.textContent = "حصلت مشكلة، جرب تاني"; }
     }).catch(function () {
       btn.disabled = false; btn.textContent = "اطلب الدخول"; m.textContent = "مش قادر أوصل للسيرفر";
@@ -191,7 +213,7 @@
         .then(function (r) { return r.json(); })
         .then(function (r) {
           if (!r) return;
-          if (r.status === "approved" && r.tok) { clearInterval(timer); unlock(r.tok); }
+          if (r.status === "approved" && r.tok) { clearInterval(timer); accepted("req", r.tok); }
           else if (r.status === "denied") { clearInterval(timer); show("denied"); }
         }).catch(function () {});
     }, 4000);
