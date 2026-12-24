@@ -584,3 +584,67 @@ try { if (typeof window.render === "function") window.render(); } catch (e) {}
     setInterval(sync, 600);
   } catch (e) {}
 })();
+
+/* A way back to the main screen from the lecture list.
+   Before this, the only way up from a subject's lecture list was the small "Subjects" line at the
+   top of the header, and the header scrolled away with the list - a subject with fifteen lectures
+   left nothing on screen to go back with. This adds a الرئيسية control to that screen that goes
+   straight to the main screen, and keeps the header in place while the list scrolls so both ways up
+   (one step back to the subjects, or home) are always in reach. It touches that one screen only:
+   every other screen's header is left exactly as it was. */
+(function () {
+  try {
+    if (window.__facHome) return;
+    window.__facHome = 1;
+
+    var st = document.createElement("style");
+    st.id = "fac-home-css";
+    st.textContent =
+      "#hdr{position:sticky;top:0;z-index:60}" +
+      "#hdr .facnavrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 4px}" +
+      "#hdr .facnavrow .back{margin:0;padding:0}" +
+      ".fachome{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);" +
+        "border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;padding:5px 12px 5px 10px;" +
+        "font:inherit;font-size:12.5px;font-weight:800;line-height:1.5;cursor:pointer;direction:rtl;" +
+        "-webkit-tap-highlight-color:transparent;flex:none}" +
+      ".fachome svg{width:15px;height:15px;flex:none}" +
+      ".fachome:active{transform:scale(.96)}";
+    (document.head || document.documentElement).appendChild(st);
+
+    var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M3.4 10.7 12 3.6l8.6 7.1"/><path d="M5.9 9.7V20h12.2V9.7"/>' +
+      '<path d="M9.9 20v-5.3h4.2V20"/></svg>';
+
+    function addHome() {
+      var hdr = document.getElementById("hdr");
+      if (!hdr) return;
+      var back = hdr.querySelector(".back");
+      if (!back || hdr.querySelector(".fachome")) return;
+      var row = document.createElement("div");
+      row.className = "facnavrow";
+      hdr.insertBefore(row, hdr.firstChild);
+      row.appendChild(back);
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "fachome";
+      b.setAttribute("aria-label", "الرجوع للشاشة الرئيسية");
+      b.innerHTML = ICON + "<span>الرئيسية</span>";
+      b.onclick = function () { if (typeof goHome === "function") goHome(); };
+      row.appendChild(b);
+    }
+
+    var p = window.picker;
+    if (typeof p === "function") {
+      window.picker = function () {
+        var r = p.apply(this, arguments);
+        try { addHome(); } catch (e) {}
+        return r;
+      };
+    } else if (window.MutationObserver) {
+      /* picker is defined above this block, so this is only a safety net */
+      var hdrEl = document.getElementById("hdr");
+      if (hdrEl) new MutationObserver(addHome).observe(hdrEl, { childList: true });
+    }
+  } catch (e) {}
+})();

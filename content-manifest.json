@@ -1,12 +1,12 @@
 {
- "build": "2026-12-20T1549",
- "note": "s1-anat batch 1: fifteen whole-slide captures replaced with the figures cut from the deck pages (labels intact, no slide background); figure captions now show one language instead of both",
+ "build": "2026-12-24T0715",
+ "note": "lecture list: a الرئيسية control back to the main screen, and the header stays on screen while the list scrolls",
  "count": 70,
  "files": [
   {
    "f": "15-sem2-core.js",
-   "h": "8bf8a38a75",
-   "b": 49550
+   "h": "78817a21ac",
+   "b": 52831
   },
   {
    "f": "16-sem2-path2-1.js",
