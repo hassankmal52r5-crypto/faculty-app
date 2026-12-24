@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="back.js?v=2026-12-19T1740" defer></script><meta charset="utf-8">
+<meta charset="utf-8">
+<script id="fn-theme-boot">/* the theme attribute is set before the first pixel, so a night open never flashes the light page */
+try{if(localStorage.getItem("fn.acc")&&localStorage.getItem("fn.th")==="night")document.documentElement.setAttribute("data-theme","night")}catch(e){}</script>
+<script src="back.js?v=2026-12-19T1740" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Faculty of Radiology Level 2</title>
 <meta name="theme-color" content="#7c3aed">
@@ -9,14 +12,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Faculty of Radiology Level 2">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.svg">
-<link rel="icon" href="icon-192.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <style>
 :root{
  --bg:#faf5ff; --card:#ffffff; --ink:#2e1065; --muted:#6b7280;
  --blue:#a78bfa; --purple:#7c3aed; --grad:linear-gradient(135deg,#a78bfa,#6d28d9);
- --ok:#16a34a; --bad:#dc2626; --line:#e5e7eb;
-}
+ --ok:#16a34a; --bad:#dc2626; --line:#e5e7eb}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
 header{background:var(--grad);color:#fff;padding:18px 16px 22px;border-radius:0 0 24px 24px;box-shadow:0 6px 24px rgba(124,58,237,.25)}
@@ -51,6 +56,10 @@ header h1{font-size:19px!important;line-height:1.15;letter-spacing:-.2px;white-s
 .sec ul{padding-left:20px}
 .blk .arb{display:none;direction:rtl;text-align:right;background:#f5f3ff;border-radius:10px;padding:8px 12px;margin:4px 0 10px;font-size:14.5px;line-height:1.7;border-right:3px solid var(--purple)}
 .show-ar .blk .arb{display:block}
+/* a block whose Arabic copy was only the table keeps no box: the table is English now and
+   sits in the English block, so an empty Arabic box would be a tinted strip with nothing in
+   it. The main app already carries this rule; the faculty app did not. */
+.blk .arb:empty{display:none}
 .blk .arb ul{padding-right:20px;padding-left:0}
 .note{background:#fef3c7;border-radius:10px;padding:10px 12px;font-size:14px}
 .tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}.tbl th,.tbl td{border:1px solid #ddd6fe;padding:4px 5px;text-align:left}.tbl th{background:#ede9fe}
@@ -171,23 +180,709 @@ header h1{font-size:19px!important;line-height:1.15;letter-spacing:-.2px;white-s
 .nterm{padding:7px 2px;border-bottom:1px solid #e5e7eb;font-size:13.5px}.nterm b{color:#6d28d9}.nterm .ar{display:block;direction:rtl;text-align:right;color:#57534e;font-size:12.5px}
 .sess.late{border-color:#fca5a5;background:#fef2f2}.sess .ltag{display:inline-block;background:#dc2626;color:#fff;border-radius:8px;font-size:10.5px;font-weight:800;padding:1px 7px;margin-right:6px}.sess .lnote{display:block;color:#b91c1c;font-size:11px}
 /* first paint: the home cards carry their tiles and marks before any script runs */
-.card.subj[onclick*="goSem(1)"]{background:linear-gradient(135deg,#faf7ff,#f1ebff)!important;box-shadow:inset 0 0 0 1.5px #e2d9fb,0 2px 10px rgba(46,16,101,.07)!important;position:relative;padding-left:66px!important}.card.subj[onclick*="goSem(2)"]{background:linear-gradient(135deg,#f8fafc,#eef2f7)!important;box-shadow:inset 0 0 0 1.5px #e2e8f0,0 2px 10px rgba(46,16,101,.06)!important;position:relative;padding-left:66px!important}.card.subj[onclick*="goSem(1)"]::before,.card.subj[onclick*="goSem(2)"]::before{content:"";position:absolute;left:16px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:13px;background:#ede9fe}.card.subj[onclick*="goSem(2)"]::before{background:#e2e8f0}.card.subj[onclick*="goSem(1)"]::after,.card.subj[onclick*="goSem(2)"]::after{content:"";position:absolute;left:25px;top:50%;transform:translateY(-50%);width:20px;height:20px;background:#5b3fa8}.card.subj[onclick*="goSem(1)"]::after{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%203%207.5l9%204.5%209-4.5z%22%2F%3E%3Cpath%20d%3D%22M3%2012.5%2012%2017l9-4.5M3%2017%2012%2021.5%2021%2017%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%203%207.5l9%204.5%209-4.5z%22%2F%3E%3Cpath%20d%3D%22M3%2012.5%2012%2017l9-4.5M3%2017%2012%2021.5%2021%2017%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}.card.subj[onclick*="goSem(2)"]::after{background:#64748b;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%2211%22%20width%3D%2216%22%20height%3D%2210%22%20rx%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M8%2011V7.5a4%204%200%200%201%208%200V11%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%2211%22%20width%3D%2216%22%20height%3D%2210%22%20rx%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M8%2011V7.5a4%204%200%200%201%208%200V11%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.card.subj[onclick*="goSem(1)"]{background:linear-gradient(135deg,#faf7ff,#f1ebff)!important;box-shadow:inset 0 0 0 1.5px #e2d9fb,0 2px 10px rgba(46,16,101,.07)!important;position:relative;padding-left:66px!important}.card.subj[onclick*="goSem(1)"]::before,.card.subj[onclick*="goSem(1)"]::after,.card.subj[onclick*="goSem(1)"]::after{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%203%207.5l9%204.5%209-4.5z%22%2F%3E%3Cpath%20d%3D%22M3%2012.5%2012%2017l9-4.5M3%2017%2012%2021.5%2021%2017%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%203%207.5l9%204.5%209-4.5z%22%2F%3E%3Cpath%20d%3D%22M3%2012.5%2012%2017l9-4.5M3%2017%2012%2021.5%2021%2017%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
 </style>
-<script>window.M3GO_GATE={app:"faculty-app",local:1};</script><script src="access.js"></script></head>
+<style id="fn-night">
+/* ===== faculty night =====
+   Same material as my-3go's night, cut for this app's own classes. Nothing glows, nothing is
+   outlined: flat colour, every surface is one solid colour laid on another, and the type is pressed
+   into the piece (a light shadow under the letters, a dark one over them). */
+html[data-theme="night"]{
+  --bg:#0d0a20; --card:#171137; --ink:#e8e3ff; --muted:#a9a3c9; --line:#2b2350;
+  --blue:#a78bfa; --purple:#c4b5fd; --grad:linear-gradient(135deg,#7c3aed,#4c1d95);
+  --ok:#4ade80; --bad:#f87171;
+  --rim-l:rgba(255,255,255,.12); --rim-l2:rgba(255,255,255,.07);
+  --rim-d:rgba(0,0,0,.55); --rim-d2:rgba(0,0,0,.35); --inner-d:rgba(0,0,0,.55);
+  background:#0d0a20; color-scheme:dark}
+html[data-theme="night"] body{
+  background-color:#0d0a20; color:#e8e3ff;
+  background-image:none}
+/* ---- header: one solid colour, dyed dark, type pressed in ---- */
+html[data-theme="night"] header{
+  background-color:#221c3f;
+  background-image:none;
+  
+  color:#efeaff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.50),
+             0 2px 4px rgba(0,0,0,.55),0 16px 34px rgba(0,0,0,.45)}
+html[data-theme="night"] header h1{color:#f6f2ff;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.18)}
+html[data-theme="night"] header p{color:#d8d2ef;text-shadow:0 -1px 1px rgba(0,0,0,.70),0 1px 0 rgba(255,255,255,.12)}
+html[data-theme="night"] .tourbtn{
+  background-color:#3b3352;background-image:none;
+  
+  border-color:rgba(255,255,255,.16);color:#efeaff;
+  text-shadow:0 -1px 1px rgba(0,0,0,.70),0 1px 0 rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.40),0 1px 3px rgba(0,0,0,.45)}
+html[data-theme="night"] .back{color:#efeaff;text-shadow:0 -1px 1px rgba(0,0,0,.70),0 1px 0 rgba(255,255,255,.12)}
+/* the slide-count pill is drawn inline by the header, so it is overridden by its own inline style */
+html[data-theme="night"] header p span[style*="background:#fff"]{
+  background:#2a2352!important;color:#e6e0ff!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 2px 4px rgba(0,0,0,.45)!important}
+/* ---- cards: one solid colour on another ---- */
+html[data-theme="night"] .card{
+  background-color:#171137;
+  background-image:none;
+  
+  
+  color:#e8e3ff;border-radius:22px;
+  box-shadow:inset 0 2px 0 var(--rim-l),inset 2px 0 0 var(--rim-l2),
+             inset 0 -2px 0 var(--rim-d),inset -2px 0 0 var(--rim-d2),
+             inset 0 -12px 16px -12px var(--inner-d),
+             0 2px 4px rgba(0,0,0,.50),0 16px 34px rgba(0,0,0,.45)}
+html[data-theme="night"] .subj h2{color:#f2eeff;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.14)}
+html[data-theme="night"] .subj .lec,
+html[data-theme="night"] .card .lec,
+html[data-theme="night"] .pct,
+html[data-theme="night"] .small,
+html[data-theme="night"] .footer-note{color:#a9a3c9}
+/* the two first-paint home cards carry their own light gradients and light icon tiles */
+html[data-theme="night"] .card.subj[onclick*="goSem(1)"],
+html[data-theme="night"] .card.subj[onclick*="goSem(2)"]{
+  background-color:#171137!important;background-image:none!important;
+  
+  
+  box-shadow:inset 0 2px 0 var(--rim-l),inset 0 -2px 0 var(--rim-d),0 2px 4px rgba(0,0,0,.5),0 16px 34px rgba(0,0,0,.45)!important}
+html[data-theme="night"] .card.subj[onclick*="goSem(1)"]::before,
+html[data-theme="night"] 
+html[data-theme="night"] .card.subj[onclick*="goSem(1)"]::after,
+html[data-theme="night"] 
+html[data-theme="night"] .card.subj[onclick*="goSem(2)"] svg{stroke:#c4b5fd!important}
+/* ---- bars ---- */
+html[data-theme="night"] .bar{background-color:#241d44;box-shadow:inset 0 1px 2px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.06)}
+html[data-theme="night"] .bar div{background:#7c3aed;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+/* ---- tabs: separate solid colours, the active one dyed ---- */
+html[data-theme="night"] .tabs button{
+  background-color:#2a2450;background-image:none;
+  
+  color:#c4b5fd;border-radius:16px;box-shadow:none;
+  box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -1px 0 var(--rim-d),0 1px 3px rgba(0,0,0,.5),0 5px 12px rgba(0,0,0,.35)}
+html[data-theme="night"] .tabs button.on{
+  background-color:#4c2a86;background-image:none;
+  
+  color:#fff;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 5px rgba(0,0,0,.5)}
+/* ---- lecture: sections ---- */
+html[data-theme="night"] .sec h3{color:#e6e0ff;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.14)}
+html[data-theme="night"] .sec p,html[data-theme="night"] .sec li{color:#e8e3ff}
+html[data-theme="night"] .sec-ar-title{color:#c4b5fd}
+html[data-theme="night"] .blk .arb{
+  background-color:#1d1839;background-image:none;
+  
+  border-right-color:#7c3aed;color:#ddd6fe}
+/* the language switch: a solid bead, not the system pill */
+html[data-theme="night"] .langbtn{
+  background-color:#2a2450;background-image:none;
+  
+  border-color:rgba(167,139,250,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.5)}
+html[data-theme="night"] .langbtn .knob{background:#4c2a86;color:#f4f0ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.20),0 2px 4px rgba(0,0,0,.5)}
+html[data-theme="night"] .langbtn.on{background-color:#4c2a86}
+html[data-theme="night"] .langbtn.on .knob{background:#F4F0FF;color:#3b0764}
+/* notes callout, tables, chips, terms */
+html[data-theme="night"] .blk .note,html[data-theme="night"] .note{
+  background-color:#241d44;background-image:none;
+  
+  color:#e8e3ff;border-left-color:#a78bfa}
+html[data-theme="night"] .tbl{color:#e8e3ff}
+html[data-theme="night"] .tbl th,html[data-theme="night"] .tbl td{border-color:#332b5e}
+html[data-theme="night"] .tbl th{background-color:#241d44;color:#f2eeff;text-shadow:0 -1px 1px rgba(0,0,0,.7)}
+html[data-theme="night"] .tbl td{background-color:rgba(23,17,55,.55)}
+html[data-theme="night"] .chip{
+  background-color:#2a2450;background-image:none;
+  
+  color:#c4b5fd;border-color:transparent;
+  box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -1px 0 var(--rim-d),0 1px 3px rgba(0,0,0,.5)}
+html[data-theme="night"] .termdef{
+  background-color:#241d44;background-image:none;
+  
+  color:#e8e3ff;border-right-color:#a78bfa}
+html[data-theme="night"] .termdef .ar{color:#c4b5fd}
+/* ---- buttons ---- */
+html[data-theme="night"] .btn{
+  background-color:#4c2a86;background-image:none;
+  
+  color:#f6f2ff;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.45),
+             0 2px 5px rgba(0,0,0,.5),0 10px 22px rgba(0,0,0,.35)}
+html[data-theme="night"] .btn.ghost{
+  background-color:#1d1839;background-image:none;
+  
+  color:#e8e3ff;border-color:transparent;
+  box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -1px 0 var(--rim-d),0 1px 3px rgba(0,0,0,.5)}
+html[data-theme="night"] .readbtn{
+  background-color:#1d1839;background-image:none;
+  
+  color:#c4b5fd;border-color:transparent;
+  box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -1px 0 var(--rim-d),0 1px 3px rgba(0,0,0,.5)}
+html[data-theme="night"] .readbtn.done{color:#86efac;border-color:transparent;background-color:#0d2b23}
+/* ---- figures: a flat mat around the drawing, never over it ---- */
+html[data-theme="night"] .svgfig{
+  background-color:#1b1533;background-image:none;
+  
+  border-color:transparent;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -1px 0 rgba(0,0,0,.45)}
+html[data-theme="night"] .figwrap,html[data-theme="night"] .figimg,html[data-theme="night"] .pic img{
+  background-color:#1b1533;border-color:transparent}
+html[data-theme="night"] .figcap{color:#a9a3c9}
+html[data-theme="night"] .figzoom{
+  background-color:#2a2450;background-image:none;
+  color:#c4b5fd;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.5)}
+html[data-theme="night"] .svgfig .vexp,html[data-theme="night"] .pic .vexp{
+  background-color:#2a2450;background-image:none;
+  
+  border-color:transparent;color:#c4b5fd}
+/* the 3D viewer and the full-screen figure are already dark rooms: keep them dark, flat */
+html[data-theme="night"] .viewer{
+  background-color:#14102c;background-image:none;
+  
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -2px 0 rgba(0,0,0,.5),0 10px 24px rgba(0,0,0,.5)}
+html[data-theme="night"] .viewer .vtitle{color:#e6e0ff;text-shadow:0 -1px 1px rgba(0,0,0,.7)}
+html[data-theme="night"] .viewer .vhint{color:#b3aad6}
+html[data-theme="night"] .lchip{
+  background-color:#241d44;background-image:none;
+  
+  border-color:transparent;color:#e6e0ff}
+html[data-theme="night"] #vfull{
+  background-color:#0b0818;background-image:none}
+html[data-theme="night"] #vfull .svgsc{background-color:#1b1533}
+html[data-theme="night"] #vfull .vft{color:#e6e0ff}
+html[data-theme="night"] #vfull .vfx,html[data-theme="night"] #vfull .svgz button{
+  background-color:#2a2450;background-image:none;
+  color:#e6e0ff}
+html[data-theme="night"] #vfull .vfhint{color:#b3aad6}
+/* ---- quiz ---- */
+html[data-theme="night"] .q{color:#f2eeff;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.12)}
+html[data-theme="night"] .prog{color:#a9a3c9}
+html[data-theme="night"] .opt{
+  background-color:#241d44;background-image:none;
+  
+  border-color:transparent;color:#e8e3ff;
+  box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -1px 0 var(--rim-d),0 1px 3px rgba(0,0,0,.5),0 5px 12px rgba(0,0,0,.35)}
+html[data-theme="night"] .opt.ok{background-color:#14532d;border-color:transparent;color:#ecfdf5}
+html[data-theme="night"] .opt.bad{background-color:#5b1a1a;border-color:transparent;color:#fee2e2}
+html[data-theme="night"] .fb{color:#e8e3ff;border-color:transparent}
+html[data-theme="night"] .fb.ok{background-color:#0d2b23;border-color:transparent;color:#a7f3d0}
+html[data-theme="night"] .fb.bad{background-color:#3a1522;border-color:transparent;color:#ffd9e0}
+html[data-theme="night"] .fb .ar,html[data-theme="night"] .missed .ar{color:#c9c3e0}
+html[data-theme="night"] .score-big{background:none;-webkit-text-fill-color:#f2eeff;color:#f2eeff;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.16)}
+html[data-theme="night"] .missed{background-color:#211a3d;color:#e8e3ff;border-right-color:#f87171}
+html[data-theme="night"] .model{
+  background-color:#211a3d;background-image:none;
+  
+  color:#e8e3ff}
+html[data-theme="night"] .fnav button{background-color:#241d44;background-image:none;color:#e8e3ff;border:0;box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -1px 0 var(--rim-d),0 1px 3px rgba(0,0,0,.5)}
+/* ---- notes ---- */
+html[data-theme="night"] .ntier{color:#c4b5fd}
+html[data-theme="night"] .note.t1{border-left-color:#f59e0b}
+html[data-theme="night"] .note.t2{border-left-color:#7c3aed}
+html[data-theme="night"] .note .nq{color:#f6f2ff}
+html[data-theme="night"] .note .na{color:#d9d4f0}
+html[data-theme="night"] .note .nn{background-color:#4c2a86;color:#f6f2ff}
+html[data-theme="night"] .note .ntag{background-color:#332a15;color:#fcd34d}
+html[data-theme="night"] .nterm{border-bottom-color:#2b2350;color:#e8e3ff}
+html[data-theme="night"] .nterm b{color:#c4b5fd}
+html[data-theme="night"] .nterm .ar{color:#a9a3c9}
+/* ---- progress ---- */
+html[data-theme="night"] .prow .lbl{color:#e8e3ff}
+html[data-theme="night"] .prow .val{color:#a9a3c9}
+html[data-theme="night"] .stat-grid .s{background-color:#1d1839;background-image:none;box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -1px 0 var(--rim-d),0 1px 3px rgba(0,0,0,.5)}
+html[data-theme="night"] .stat-grid .s b{background:none;-webkit-text-fill-color:#f2eeff;color:#f2eeff}
+html[data-theme="night"] .stat-grid .s span{color:#a9a3c9}
+/* ---- study plan ---- */
+html[data-theme="night"] .weekrow button{
+  background-color:#1d1839;background-image:none;
+  
+  border-color:transparent;color:#c4b5fd;
+  box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -1px 0 var(--rim-d),0 1px 3px rgba(0,0,0,.5)}
+html[data-theme="night"] .weekrow button.on{background-color:#4c2a86;color:#f6f2ff;border-color:transparent;text-shadow:0 -1px 1px rgba(0,0,0,.7)}
+html[data-theme="night"] .daycol{
+  background-color:#171137;background-image:none;
+  
+  border-color:transparent;
+  box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -2px 0 var(--rim-d),0 2px 4px rgba(0,0,0,.5),0 12px 26px rgba(0,0,0,.4)}
+html[data-theme="night"] .daycol .dh b{color:#f2eeff}
+html[data-theme="night"] .daycol .dh small{color:#a9a3c9!important}
+html[data-theme="night"] .daycol .dh .today{background:#4c2a86;color:#f6f2ff;text-shadow:0 -1px 1px rgba(0,0,0,.7)}
+html[data-theme="night"] .sess{
+  background-color:#211a42;background-image:none;
+  
+  border-color:transparent;color:#e8e3ff;
+  box-shadow:inset 0 1px 0 var(--rim-l),inset 0 -1px 0 var(--rim-d),0 1px 3px rgba(0,0,0,.5)}
+html[data-theme="night"] .sess .si small{color:#a9a3c9}
+html[data-theme="night"] .sess .dot{background:#7c3aed}
+html[data-theme="night"] .sess.done .si{opacity:.55}
+html[data-theme="night"] .sess .chk{background-color:#14532d;color:#a7f3d0}
+html[data-theme="night"] .sess.done .chk{background-color:#2a2450;color:#a9a3c9}
+html[data-theme="night"] .sess .del{background-color:#4a1420;color:#fecaca}
+html[data-theme="night"] .sess.late{background-color:#2a1622;border-color:transparent}
+html[data-theme="night"] .sess .ltag{background:#7f1d1d;color:#fff}
+html[data-theme="night"] .sess .lnote{color:#fca5a5}
+html[data-theme="night"] .addbox{
+  background-color:#1d1839;background-image:none;
+  
+  border-color:#3b2f6b}
+html[data-theme="night"] .addbox select{
+  background-color:#241d44;border-color:#3b2f6b;color:#e8e3ff}
+/* the small inline-coloured controls the plan draws itself */
+html[data-theme="night"] .sess .chk[style*="background:#fef3c7"]{background:#332a15!important;color:#fcd34d!important}
+html[data-theme="night"] .sess .chk[style*="background:#faf5ff"]{background:#2a2450!important;color:#c4b5fd!important}
+html[data-theme="night"] .sess .chk[style*="background:var(--grad)"],
+html[data-theme="night"] .sess.late .chk[style*="background:var(--grad)"]{background:#4c2a86!important;color:#f6f2ff!important}
+html[data-theme="night"] .daycol .dh span[style*="display:flex"] .chk{box-shadow:none!important}
+/* ---- translation popup ---- */
+html[data-theme="night"] #pop{
+  background-color:#241d44;background-image:none;
+  
+  color:#f2eeff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.6)}
+html[data-theme="night"] #pop .par{color:#e6e0ff}
+html[data-theme="night"] #pop .pen{color:#b9aee0}
+html[data-theme="night"] #pop button{
+  background-color:#3b3352;background-image:none;
+  
+  border-color:transparent;color:#f2eeff}
+html[data-theme="night"] #pop .none{color:#fca5a5}
+/* ---- tour ---- */
+html[data-theme="night"] #tourbg{background:rgba(4,2,14,.78)}
+html[data-theme="night"] #tourhl{border-color:#fbbf24;box-shadow:0 0 0 4000px rgba(4,2,14,.62),0 0 22px rgba(251,191,36,.55)}
+html[data-theme="night"] #tourcard{
+  background-color:#171137;background-image:none;
+  
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 -2px 0 rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.6)}
+html[data-theme="night"] #tourcard .tt{color:#e8e3ff}
+html[data-theme="night"] #tourcard .next{background-color:#4c2a86;background-image:none;color:#f6f2ff;text-shadow:0 -1px 1px rgba(0,0,0,.7)}
+html[data-theme="night"] #tourcard .skip{background-color:#2a2450;color:#c4b5fd}
+html[data-theme="night"] #tourcard .tcount{color:#a9a3c9}
+/* ---- boot splash: the same flat colour, at night ---- */
+html[data-theme="night"] #bootsplash{
+  background:#14102c;background-image:none}
+html[data-theme="night"] #bootsplash .bs-t{color:#f6f2ff;text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.16)}
+html[data-theme="night"] #bootsplash .bs-s{color:#c4b5fd}
+html[data-theme="night"] #bootsplash img{filter:drop-shadow(0 8px 22px rgba(0,0,0,.6))}
+/* ---- the day/night switch: a solid bead with the sun and the moon on it ---- */
+.thmsw{position:relative;display:inline-flex;align-items:center;flex:0 0 auto;width:48px;height:26px;padding:0;
+  border:0;border-radius:16px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  background-color:#CBB68F;background-image:none;
+  
+  box-shadow:inset 0 2px 4px rgba(24,16,64,.34),inset 0 -1px 0 rgba(255,255,255,.55),0 1px 2px rgba(24,16,64,.16)}
+.thmsw .e{position:absolute;top:50%;transform:translateY(-50%);font-size:10px;line-height:1;color:rgba(76,29,149,.55)}
+.thmsw .e.sun{left:6px}
+.thmsw .e.moon{right:6px}
+.thmsw .knob{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;
+  background-color:#FFFCF4;background-image:none;
+  color:#4c1d95;
+  font-size:10px;line-height:22px;text-align:center;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(28,28,30,.16),0 2px 3px rgba(24,16,64,.25);
+  transition:left .13s ease}
+html[data-theme="night"] .thmsw{background-color:#3a3159;background-image:none;
+  
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.50),inset 0 -1px 0 rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.40)}
+html[data-theme="night"] .thmsw .e{color:rgba(255,255,255,.75)}
+html[data-theme="night"] .thmsw .knob{left:24px;background-color:#F4F0FF;background-image:none;
+  color:#3b0764;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.20),0 2px 4px rgba(0,0,0,.45)}
+/* no flash of the light page on the way in: the attribute is set before the first paint */
+html[data-theme="night"] ::selection{background:#4c2a86;color:#fff}
+/* ---- the last word ----
+   The Semester 2 core injects its own sheet while the app boots, and that sheet is appended after
+   this one: same specificity, later in the cascade, so it would put the light surfaces back. These
+   declarations carry !important and the theme sheet is also re-appended last at runtime (see the
+   gate), so this sheet always wins without touching a line of that file. */
+html[data-theme="night"] .tabs button{
+  background-color:#2a2450!important;background-image:none!important;
+  
+  color:#c4b5fd!important;border-color:transparent!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.5)!important;
+  text-shadow:none!important}
+html[data-theme="night"] .tabs button::before{background:currentColor!important;opacity:.85}
+html[data-theme="night"] .tabs button.on{
+  background-color:#4c2a86!important;color:#fff!important;
+  text-shadow:0 -1px 1px rgba(0,0,0,.75),0 1px 0 rgba(255,255,255,.16)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 5px rgba(0,0,0,.5)!important}
+html[data-theme="night"] .card{background-color:#171137!important}
+html[data-theme="night"] .opt{background-color:#241d44!important;color:#e8e3ff!important}
+html[data-theme="night"] .opt.ok{background-color:#14532d!important;color:#ecfdf5!important}
+html[data-theme="night"] .opt.bad{background-color:#5b1a1a!important;color:#fee2e2!important}
+html[data-theme="night"] .btn{background-color:#4c2a86!important;color:#f6f2ff!important}
+html[data-theme="night"] .btn.ghost{background-color:#1d1839!important;color:#e8e3ff!important}
+html[data-theme="night"] .chip{background-color:#2a2450!important;color:#c4b5fd!important}
+html[data-theme="night"] .note{background-color:#241d44!important;color:#e8e3ff!important}
+html[data-theme="night"] .note.t1{background-color:#2a2412!important}
+html[data-theme="night"] .note.t2{background-color:#241d44!important}
+html[data-theme="night"] .daycol{background-color:#171137!important}
+html[data-theme="night"] .sess{background-color:#211a42!important;color:#e8e3ff!important}
+html[data-theme="night"] .sess.late{background-color:#2a1622!important}
+html[data-theme="night"] .stat-grid .s{background-color:#1d1839!important}
+html[data-theme="night"] .model{background-color:#211a3d!important;color:#e8e3ff!important}
+html[data-theme="night"] .missed{background-color:#211a3d!important;color:#e8e3ff!important}
+html[data-theme="night"] .termdef{background-color:#241d44!important;color:#e8e3ff!important}
+html[data-theme="night"] .addbox{background-color:#1d1839!important}
+html[data-theme="night"] .weekrow button{background-color:#1d1839!important;color:#c4b5fd!important;border-color:transparent!important}
+html[data-theme="night"] .weekrow button.on{background-color:#4c2a86!important;color:#f6f2ff!important}
+html[data-theme="night"] .readbtn{background-color:#1d1839!important;color:#c4b5fd!important}
+html[data-theme="night"] .subj h2{color:#f2eeff!important}
+/* the subject cards were pastel gradients with dark type: on a dark page that is the one place
+   the night copy failed. The card is one dark colour and the type is light; the subject's own
+   colour stays on the small icon the card already draws, so the row keeps its identity. */
+html[data-theme="night"] .card.subj{background-color:#1a1230!important;background-image:none!important;color:#efeaff!important;border-color:rgba(196,181,253,.16)!important;box-shadow:0 1px 3px rgba(0,0,0,.5)!important}
+/* the icon sits on its own pastel tile: the tile goes dark, the coloured icon stays on top */
+html[data-theme="night"] .card.subj[onclick*="goSubj("]::before{background:#241a4d!important}
+html[data-theme="night"] .card.subj h2{color:#f5f1ff!important;text-shadow:none!important}
+html[data-theme="night"] .card.subj .lec{color:#b6aede!important}
+html[data-theme="night"] .subj .lec{color:#a9a3c9!important}
+html[data-theme="night"] .sec h3{color:#e6e0ff!important}
+/* ---- the request marker on the main tab, under the tour button ----
+   A small solid chip, always in the same place: it opens the request screen once, and after the
+   request is in it stays where it is and only changes state. Nothing on it is a link. */
+#fnmark{display:flex;align-items:center;gap:7px;width:-moz-fit-content;width:fit-content;margin:2px 0 10px auto;padding:7px 13px;
+  border:0;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit;font-size:12.5px;font-weight:800;
+  background-color:#FFFCF4;background-image:none;
+  color:#4c1d95;box-shadow:inset 0 1px 0 rgba(255,255,255,.90),inset 0 -1px 0 rgba(28,28,30,.12),0 1px 2px rgba(24,16,64,.14),0 2px 0 rgba(24,16,64,.05)}
+#fnmark:active{transform:translateY(1px);filter:brightness(.96)}
+#fnmark svg{width:14px;height:14px;flex:none}
+html[data-theme="night"] #fnmark{background-color:#2a2450;background-image:none;
+  color:#e6e0ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.5)}
+/* once the request is in: it stays, it just reads as closed */
+#fnmark.locked{opacity:.55;pointer-events:none;filter:grayscale(.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 1px 1px rgba(24,16,64,.08)}
+html[data-theme="night"] #fnmark.locked{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 1px rgba(0,0,0,.4)}
+</style>
+</head>
 <body>
 
 
 <div id="bootsplash" aria-hidden="true"><div class="bs-in"><img src="splash-icon.png" alt="" width="92" height="92" style="border-radius:20px"><div class="bs-t">Faculty of Radiology</div><div class="bs-s">Level 2</div><div class="bs-d"></div></div></div>
-<style>#bootsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#7c3aed 0%,#6d28d9 55%,#4c1d95 100%);opacity:1;transition:opacity .18s ease}#bootsplash.bs-out{opacity:0;pointer-events:none}#bootsplash .bs-in{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-family:inherit}#bootsplash img{filter:drop-shadow(0 8px 22px rgba(0,0,0,.28))}#bootsplash .bs-t{font-size:19px;font-weight:800;letter-spacing:.2px;margin-top:6px}#bootsplash .bs-s{font-size:13px;font-weight:600;opacity:.82}#bootsplash .bs-d{margin-top:16px;width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.28);border-top-color:#fff;animation:bsSpin .8s linear infinite}@keyframes bsSpin{to{transform:rotate(360deg)}}</style>
+<style>#bootsplash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#7c3aed 0%,#6d28d9 55%,#4c1d95 100%);opacity:1;transition:opacity .18s ease}#bootsplash.bs-out{opacity:0;pointer-events:none}#bootsplash .bs-in{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-family:inherit}#bootsplash img{filter:drop-shadow(0 8px 22px rgba(0,0,0,.28))}#bootsplash .bs-t{font-size:19px;font-weight:800;letter-spacing:.2px;margin-top:6px}#bootsplash .bs-s{font-size:13px;font-weight:600;opacity:.82}#bootsplash .bs-d{margin-top:16px;width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.28);border-top-color:#fff;animation:bsSpin .8s linear infinite}@keyframes bsSpin{to{transform:rotate(360deg)}}<style id="sem2-no-lock">/* Semester 2 now carries the same drawn icon as semester 1: same box, same place, same weight,
+   tinted to its own card. Nothing about the geometry changes; only the glyph and its colour. */
+.card.subj[onclick*="goSem(2)"]{padding-left:66px!important}
+.card.subj[onclick*="goSem(2)"]::before{content:""!important;display:block!important;position:absolute!important;left:16px!important;top:50%!important;transform:translateY(-50%)!important;width:38px!important;height:38px!important;border-radius:13px!important;background:#e2e8f0!important;-webkit-mask:none!important;mask:none!important;box-shadow:none!important;border:0!important}
+.card.subj[onclick*="goSem(2)"]::after{content:""!important;display:block!important;position:absolute!important;left:25px!important;top:50%!important;transform:translateY(-50%)!important;width:20px!important;height:20px!important;background:#475569!important;border-radius:0!important;box-shadow:none!important;border:0!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%203%207.5l9%204.5%209-4.5z%22%2F%3E%3Cpath%20d%3D%22M3%2012.5%2012%2017l9-4.5M3%2017%2012%2021.5%2021%2017%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%203%207.5l9%204.5%209-4.5z%22%2F%3E%3Cpath%20d%3D%22M3%2012.5%2012%2017l9-4.5M3%2017%2012%2021.5%2021%2017%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat!important}
+html[data-theme="night"] .card.subj[onclick*="goSem(2)"]::before{background:#2a2352!important}
+html[data-theme="night"] .card.subj[onclick*="goSem(2)"]::after{background:#a8b6c8!important}
+</style></style>
 <script>(function(){var S=document.getElementById('bootsplash');if(!S)return;var done=false;
- function hide(){if(done)return;done=true;S.classList.add('bs-out');setTimeout(function(){try{S.remove()}catch(e){}},220);}
- function ready(){try{if(window.__ayatBootDone===1)return true;}catch(e){}try{if(window.fac&&fac.ready)return true;}catch(e){}return false;}
- function tick(){if(ready()){requestAnimationFrame(function(){requestAnimationFrame(hide)});return true;}return false;}
- var n=0,t=setInterval(function(){n++;if(tick()||n>120)clearInterval(t);},50);
- setTimeout(function(){if(!done){tick();setTimeout(hide,600);}},6000);})();</script>
+ function hide(){if(done)return;done=true;S.classList.add('bs-out');setTimeout(function(){try{S.remove()}catch(e){}},220)}
+ function ready(){try{if(window.__ayatBootDone===1)return true}catch(e){}try{if(window.fac&&fac.ready)return true}catch(e){}return false}
+ function tick(){if(ready()){requestAnimationFrame(function(){requestAnimationFrame(hide)});return true}return false}
+ var n=0,t=setInterval(function(){n++;if(tick()||n>120)clearInterval(t)},50);
+ setTimeout(function(){if(!done){tick();setTimeout(hide,600)}},6000)})();</script>
 
 <header id="hdr"><div class="hrow"><h1 style="font-size:19px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 84px)">Faculty of Radiology Level 2</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p>Semester 1 · Semester 2 · offline</p></header>
-<div class="wrap" id="app"><button class="card subj" onclick="goSem(1)"><h2>Semester 1</h2><div class="lec">7 subjects · 96 lectures in the app</div></button><button class="card subj" onclick="goSem(2)"><h2>Semester 2<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4c1d95" stroke-width="2.4" stroke-linecap="round" style="vertical-align:-2px;margin-left:4px"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></h2><div class="lec">مقفول مؤقتاً · locked</div></button></div>
+<script id="fn-gate">
+/* ===== the night key =====
+   Night is not shipped to everyone: it opens from a link the owner sends, the request waits for his
+   approval on the same gate the other apps use, and until he approves nothing about night is drawn -
+   the switch is not hidden with CSS, it is never put in the page.
+
+   The flow he set:
+     1. open the link -> the screen goes and says the request was sent, waiting for approval.
+        Nothing pending is left in his face; the app is usable right after.
+     2. the approval arrives -> he closes the app and opens it again -> an overlay says the night
+        mode was approved.
+     3. that overlay reloads the page, and the reload brings the theme in. Nothing is cleared, no
+        data is wiped: close and open, that is all.
+   No auto-approve: the token only ever comes from the gate's own answer. */
+(function () {
+  "use strict";
+  var API = "https://my3go-gate.jinoposlab.workers.dev";
+  var APP = "faculty-night";
+  var K_ACC = "fn.acc", K_DEV = "fn.dev", K_REQ = "fn.req", K_TH = "fn.th", K_JOKE = "fn.joke";
+  var watch = null;
+  var JOKE_MAX = 280;
+  var MOON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z" fill="#c4b5fd"/></svg>';
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")}
+
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); return v} catch (e) { return null} }
+  function rm(k) { try { localStorage.removeItem(k)} catch (e) {} }
+  function dev() { var d = ls(K_DEV); if (!d) { d = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); ls(K_DEV, d)} return d}
+  function post(p, b) { return fetch(API + p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) }).then(function (r) { return r.json()})}
+  function get(p) { return fetch(API + p).then(function (r) { return r.json()})}
+
+  var approved = function () { return !!ls(K_ACC)};
+  var isNight = function () { return document.documentElement.getAttribute("data-theme") === "night"};
+
+  function setNight(on, persist) {
+    if (on) document.documentElement.setAttribute("data-theme", "night");
+    else document.documentElement.removeAttribute("data-theme");
+    if (persist !== false) ls(K_TH, on ? "night" : "day");
+    paint()}
+  function paint() {
+    var b = document.getElementById("fnsw");
+    if (!b) return;
+    b.className = "thmsw" + (isNight() ? " on" : "");
+    b.setAttribute("aria-checked", isNight() ? "true" : "false")}
+  function switchHtml() {
+    return '<button class="thmsw" id="fnsw" type="button" role="switch" aria-checked="' + (isNight() ? "true" : "false") + '" aria-label="الوضع الليلي" onclick="FN.toggle()">'
+      + '<span class="e sun">☀</span><span class="e moon">☾</span><span class="knob"></span></button>'}
+  function toggle() { setNight(!isNight())}
+
+  /* ---- the sheet: one solid panel over the app, used for both messages ---- */
+  function sheet(html, btn, onGo) {
+    var s = document.getElementById("fnsheet");
+    if (!s) {
+      s = document.createElement("div");
+      s.id = "fnsheet";
+      document.body.appendChild(s)}
+    s.innerHTML = '<div class="fnbox"><div class="fnico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z" fill="#c4b5fd"/></svg></div><div class="fntx">' + html + '</div>'
+      + (btn ? '<button class="fnb" type="button">' + btn + '</button>' : "") + '</div>';
+    s.style.display = "flex";
+    var b = s.querySelector(".fnb");
+    if (b) b.onclick = function () { s.style.display = "none"; if (onGo) onGo()}}
+  function closeSheet() { var s = document.getElementById("fnsheet"); if (s) s.style.display = "none"}
+
+  function css() {
+    if (document.getElementById("fncss")) return;
+    var st = document.createElement("style");
+    st.id = "fncss";
+    st.textContent =
+      "#fnsheet{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;padding:22px;"
+      + "background:rgba(9,6,22,.66);direction:rtl;font-family:inherit}"
+      + "#fnsheet .fnbox{width:100%;max-width:340px;text-align:center;border-radius:22px;padding:22px 18px 16px;"
+      + "background-color:#171137;background-image:none;"
+      + "box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -2px 0 rgba(0,0,0,.5),0 2px 4px rgba(0,0,0,.5),0 16px 34px rgba(0,0,0,.5);color:#e8e3ff}"
+      + "#fnsheet .fnico{font-size:26px;line-height:1;margin-bottom:10px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}"
+      + "#fnsheet .fntx{font-size:15px;line-height:1.75;color:#e8e3ff;text-shadow:0 -1px 1px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.12)}"
+      + "#fnsheet .fntx b{color:#fff;display:block;font-size:16px;margin-bottom:6px}"
+      + "#fnsheet .fnb{margin-top:14px;width:100%;border:0;border-radius:14px;padding:12px;font:inherit;font-weight:800;font-size:15px;cursor:pointer;"
+      + "color:#f6f2ff;background-color:#4c2a86;background-image:none;"
+      + "text-shadow:0 -1px 1px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.16);"
+      + "box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 0 rgba(0,0,0,.45),0 2px 5px rgba(0,0,0,.5)}"
+      + "#fnsheet .fnb:active{filter:brightness(.94);transform:translateY(1px)}"
+      + "#fnsheet .fnb:disabled{opacity:.45;cursor:default;filter:none;transform:none}"
+      + "#fnsheet .fnb.fnalt{margin-top:8px;background-color:#2a2450;color:#e8e3ff;text-shadow:none}"
+      + "#fnsheet textarea{width:100%;box-sizing:border-box;margin-top:4px;padding:11px 12px;border-radius:14px;border:0;outline:none;resize:none;"
+      + "font:inherit;font-size:14.5px;line-height:1.6;color:#f2eeff;direction:rtl;"
+      + "background-color:#1d1839;background-image:none;"
+      + "box-shadow:inset 0 2px 4px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.06)}"
+      + "#fnsheet textarea::placeholder{color:#b9b1d8}"
+      + "#fnsheet .fncount{font-size:11px;color:#9c94bd;text-align:left;margin:7px 6px 0;padding:0 2px;font-variant-numeric:tabular-nums}"
+      + "#fnsheet .fnjoke{margin-top:12px;padding:11px 12px;border-radius:14px;font-size:14px;line-height:1.6;text-align:right;color:#e8e3ff;"
+      + "background-color:#1d1839;background-image:none;"
+      + "box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.45)}";
+    document.head.appendChild(st)}
+
+  /* ---- the joke: the door to the night mode is a joke, and he is the judge ----
+     The request carries the joke itself in the gate's note field, so the notification that reaches
+     him is the joke and nothing else. Nothing is sent until there is a joke to send. */
+  function box(html) {
+    var s = document.getElementById("fnsheet");
+    if (!s) { s = document.createElement("div"); s.id = "fnsheet"; document.body.appendChild(s)}
+    s.innerHTML = '<div class="fnbox"><div class="fnico">' + MOON + "</div>" + html + "</div>";
+    s.style.display = "flex";
+    return s}
+
+  function showForm(name) {
+    var s = box("<div class=\"fntx\"><b>قولي نكتة</b>لو عجبتني، هتاخد الوضع الليلي. ولو لأ… الله يسهّلك</div>"
+      + '<textarea id="fnjoke" maxlength="' + JOKE_MAX + '" rows="3" placeholder="اكتب/ي النكتة هنا"></textarea>'
+      + '<div class="fncount"><span id="fnc">0</span>/' + JOKE_MAX + "</div>"
+      + '<button class="fnb" id="fnsend" type="button" disabled>ابعت</button>');
+    var ta = s.querySelector("#fnjoke"), b = s.querySelector("#fnsend"), c = s.querySelector("#fnc");
+    ta.oninput = function () { c.textContent = ta.value.length; b.disabled = ta.value.trim().length < 1};
+    ta.onkeydown = function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && ta.value.trim()) { e.preventDefault(); go()} };
+    function go() { var jk = ta.value.trim(); if (!jk) return; b.disabled = true; b.textContent = "بيتبعت…"; submit(name, jk)}
+    b.onclick = go;
+    setTimeout(function () { try { ta.focus()} catch (e) {} }, 80)}
+
+  function submit(name, joke) {
+    ls(K_JOKE, joke);
+    send(name, joke).then(function (res) {
+      if (res === "sent") { paintMark(); showSent(joke)}
+      else if (res === "approved") approvedNow();
+      else if (res === "offline") message("<b>مش قادر أوصل للسيرفر</b>اتأكد من النت وجرّب/ي تفتح اللينك تاني.");
+      else message("<b>الطلب ما اتبعتش</b>حصلت مشكلة والسيرفر ما قبلش الطلب. جرّب/ي تفتح اللينك تاني بعد شوية.")})}
+
+  function showSent(joke) {
+    box("<div class=\"fntx\"><b>وصلت. مستني الحكم.</b>أول ما يوافق صاحب التطبيق، هتلاقي الموافقة أول ما تفتح التطبيق تاني.</div>"
+      + (joke ? '<div class="fnjoke">' + esc(joke) + "</div>" : "")
+      + '<button class="fnb" id="fnok" type="button">تمام</button>');
+    var b = document.getElementById("fnok");
+    if (b) b.onclick = closeSheet;
+    /* while this sheet is the screen, ask the gate on a slow beat: the verdict can land while he is
+       still looking at it, and waiting for a reopen is not a reason to sit on a yes */
+    if (watch) clearInterval(watch);
+    watch = setInterval(function () {
+      if (!document.getElementById("fnsheet") || getComputedStyle(document.getElementById("fnsheet")).display === "none") {
+        clearInterval(watch); watch = null; return}
+      check().then(function (st) {
+        if (st === "approved") { clearInterval(watch); watch = null; approvedNow()}
+        else if (st === "denied") { clearInterval(watch); watch = null; message("<b>الطلب اترفض</b>صاحب التطبيق ما وافقش على الطلب ده."); paintMark()}
+      })}, 7000)}
+
+  function message(html, extraLabel, extraAction) {
+    box('<div class="fntx">' + html + "</div>"
+      + '<button class="fnb" id="fnok" type="button">تمام</button>'
+      + (extraLabel ? '<button class="fnb fnalt" id="fnalt" type="button">' + extraLabel + "</button>" : ""));
+    var b = document.getElementById("fnok");
+    if (b) b.onclick = closeSheet;
+    var a = document.getElementById("fnalt");
+    if (a) a.onclick = function () { if (extraAction) extraAction()}}
+
+  function approvedNow() {
+    box('<div class="fntx"><b>تمت الموافقة على أن الوضع الليلي يشتغل عندك</b>دوس/ي على الزرار وهنعيد تحميل الصفحة عشان الثيم ينزل.</div>'
+      + '<button class="fnb" id="fnok" type="button">تمام، شغّله</button>');
+    var b = document.getElementById("fnok");
+    if (b) b.onclick = function () { location.reload()}}
+
+  /* ---- the link: ?night=1 (or #night), optionally with &n=<a name to show the owner> ---- */
+  function wantsLink() {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.has("night")) return { on: true, name: q.get("n") || "" };
+      if (/(^|[#&])night(=|&|$)/.test(location.hash || "")) return { on: true, name: "" }} catch (e) {}
+    return { on: false }}
+  function cleanUrl() {
+    try {
+      var u = new URL(location.href);
+      u.searchParams.delete("night"); u.searchParams.delete("n");
+      u.hash = u.hash.replace(/^#?night(=.*)?$/, "");
+      history.replaceState(null, "", u.pathname + (u.search || "") + (u.hash || ""))} catch (e) {}
+  }
+
+  function send(name, joke) {
+    var who = (name || "").trim();
+    if (who.length < 2) who = "وضع ليلي — جهاز " + dev().slice(0, 6);
+    return post("/req", { name: who, note: joke, dev: dev(), app: APP })
+      .then(function (r) {
+        if (r && r.id) { ls(K_REQ, r.id); return "sent"}
+        if (r && r.status === "approved" && r.tok) { take(r.tok); return "approved"}
+        return "failed"})
+      .catch(function () { return "offline"})}
+
+  function take(tok) {
+    ls(K_ACC, tok);
+    rm(K_REQ);
+    ls(K_TH, "night");
+    document.documentElement.setAttribute("data-theme", "night")}
+
+  /* one quiet look, on open only: the gate is the only thing that can approve */
+  function check() {
+    var rid = ls(K_REQ);
+    if (!rid) return Promise.resolve("none");
+    return get("/req/" + encodeURIComponent(rid) + "?dev=" + encodeURIComponent(dev()))
+      .then(function (r) {
+        if (!r) return "none";
+        if (r.status === "approved" && r.tok) { take(r.tok); return "approved"}
+        /* approved, but the gate did not hand this device a key: the key is minted for the device
+           that asked, so a different one gets the verdict and no key. Keep the request and say so
+           instead of throwing it away - a dropped approval is exactly how a yes turns into nothing. */
+        if (r.status === "approved") return "approved-nokey";
+        if (r.status === "denied") { rm(K_REQ); paintMark(); return "denied"}
+        if (r.status === "pending") return "pending";
+        rm(K_REQ); paintMark(); return "none"})
+      .catch(function () { return "offline"})}
+
+  function verify() {
+    post("/check", { tok: ls(K_ACC), dev: dev() }).then(function (r) {
+      if (r && r.status === "no") { rm(K_ACC); setNight(false, false); rm(K_TH)}
+    }).catch(function () {})}
+
+  function boot() {
+    /* read the link before anything tidies it away: cleanUrl strips ?night, so a reset asked for in
+       the URL has to be remembered first */
+    var reset = false;
+    try { reset = new URLSearchParams(location.search).get("night") === "reset"} catch (e) {}
+    var link = wantsLink();
+    if (link.on) cleanUrl();
+    css();
+    /* ?night=reset: the night state on this device only - never the study progress, which lives
+       under its own key. For a clean start after a request went wrong. */
+    if (reset) {
+      [K_ACC, K_REQ, K_JOKE, K_TH, K_DEV].forEach(function (k) { rm(k)});
+      document.documentElement.removeAttribute("data-theme");
+      message("<b>اتمسحت حالة الوضع الليلي من الجهاز ده</b>تقدم المذاكرة زي ما هو. اضغط/ي العلامة في الرئيسية عشان تبعت طلب جديد.");
+      return}
+    if (approved()) {
+      verify(); mount();
+      if (link.on) sheet("<b>الوضع الليلي شغال عندك</b>اللينك ده اتفعّل قبل كده على الجهاز ده، والسويتش موجود فوق في الهيدر.", "تمام", null);
+      return}
+    if (ls(K_REQ)) {
+      /* one question to the gate on every open, link or not: the answer decides the screen */
+      check().then(function (st) {
+        if (st === "approved") { approvedNow(); return}
+        if (st === "denied") { message("<b>الطلب اترفض</b>صاحب التطبيق ما وافقش على الطلب ده."); return}
+        if (st === "approved-nokey") {
+          message("<b>الموافقة وصلت، بس المفتاح لسه ما وصلش</b>الموافقة بتتسلّم للجهاز اللي بعت الطلب. اقفل التطبيق وافتحه تاني بعد شوية، ولو فضلت كده ابعت/ي طلب جديد.",
+            "ابعت طلب جديد", function () { rm(K_REQ); showForm("")});
+          return}
+        if (st === "pending") { if (link.on) showSent(ls(K_JOKE) || ""); return}
+        /* the gate does not know this request any more: start over from the link */
+        if (link.on) showForm(link.name)});
+      return}
+    if (link.on) { showForm(link.name); return}
+  }
+
+  /* ---- the switch, put into whatever header the screen drew ----
+     The home header is redrawn by the Semester 2 core, so the switch is mounted after each paint
+     instead of being written into one template: it goes in only while there is an approval, and it
+     is never in the page for anyone else. */
+  function mount() {
+    if (!approved()) return;
+    var row = document.querySelector("#hdr .hrow");
+    if (!row) return;
+    /* the main header only: a lecture's header carries its own back chip and its title needs the room */
+    if (document.querySelector("#hdr .back")) return;
+    var h1 = row.querySelector("h1");
+    if (!h1 || h1.textContent.indexOf("Faculty") < 0) return;
+    if (document.getElementById("fnsw")) { paint(); return}
+    /* the switch sits on the subtitle line, so the title keeps its whole width */
+    var line = document.querySelector("#hdr p");
+    if (!line) return;
+    line.style.display = "flex";
+    line.style.alignItems = "center";
+    line.style.justifyContent = "space-between";
+    line.style.gap = "10px";
+    var sp = document.createElement("span");
+    sp.style.cssText = "display:flex;align-items:center;flex-shrink:0";
+    sp.innerHTML = switchHtml();
+    line.appendChild(sp);
+    paint()}
+  /* the injected core sheet is appended after this one, so this sheet is put back last */
+  function keepLast() {
+    var st = document.getElementById("fn-night");
+    if (st && st.parentNode === document.head) document.head.appendChild(st)}
+  var queued = false;
+  function sync() {
+    if (queued) return;
+    queued = true;
+    setTimeout(function () { queued = false; keepLast(); mount(); mountMark()}, 0)}
+  try { new MutationObserver(sync).observe(document.documentElement, { childList: true, subtree: true })} catch (e) {}
+
+  /* ---- the marker on the main tab ----
+     Always in the page on the main tab: it opens the request screen while there is nothing pending,
+     and after the request is in it stays put and only reads as closed. No link anywhere on it. */
+  /* open reads as the thing it asks for - the moon - and closed reads as a lock, so the two states
+     are never mistaken for each other at 14px */
+  var ICON_OPEN = '<svg viewBox="0 0 24 24" fill="none"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z" fill="currentColor"/></svg>';
+  var ICON_SHUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>';
+
+  function mountMark() {
+    var app = document.getElementById("app");
+    var h1 = document.querySelector("#hdr .hrow h1");
+    if (!app || !h1 || h1.textContent.indexOf("Faculty") < 0) { return}
+    if (document.querySelector("#hdr .back")) { return}
+    var m = document.getElementById("fnmark");
+    if (!m) {
+      m = document.createElement("button");
+      m.id = "fnmark";
+      m.type = "button";
+      m.className = "fnmark";
+      m.onclick = function () { if (!m.classList.contains("locked")) showForm("")};
+      app.insertBefore(m, app.firstChild)} else if (m.parentNode !== app) {
+      app.insertBefore(m, app.firstChild)}
+    paintMark()}
+  function paintMark() {
+    var m = document.getElementById("fnmark");
+    if (!m) return;
+    var closed = !!ls(K_REQ);
+    m.className = "fnmark" + (closed ? " locked" : "");
+    m.innerHTML = (closed ? ICON_SHUT : ICON_OPEN) + "<span>" + (closed ? "مقفول" : "اضغط هنا") + "</span>";
+    m.setAttribute("aria-label", closed ? "الطلب اتبعت" : "اطلب الوضع الليلي")}
+
+  window.FN = { approved: approved, night: isNight, toggle: toggle, switchHtml: switchHtml, setNight: setNight, mount: mount };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot()})();
+</script>
+
+<div class="wrap" id="app"><button class="card subj" onclick="goSem(1)"><h2>Semester 1</h2><div class="lec">7 subjects · 96 lectures in the app</div></button><button class="card subj" onclick="goSem(2)"><h2>Semester 2</h2><div class="lec">مقفول مؤقتاً · locked</div></button></div>
 <div id="pop"></div>
 <div id="tourbg"></div><div id="tourhl"></div>
 <div id="tourcard"><div class="tt" id="tourtext"></div><div class="tn"><button class="skip" onclick="tourEnd()">تخطي</button><button class="next" id="tournext" onclick="tourNext()">التالي</button></div><div class="tcount" id="tourcount"></div></div>
@@ -202,17 +897,12 @@ const FIG_META = {};
 const SCENES = {};
 
 const PICS = {"physio1": [["physio1_8.webp", 8, 12922]], "physio2": [["physio2_47.webp", 47, 24726], ["physio2_60.webp", 60, 21774]], "physio3": [["physio3_10.webp", 10, 12176], ["physio3_29.webp", 29, 28430]], "physio6": [["physio6_3.webp", 3, 25068]], "physio7": [["physio7_10.webp", 10, 21836], ["physio7_30.webp", 30, 8558]], "physio8": [["physio8_36.webp", 36, 34084], ["physio8_18.webp", 18, 25026]], "physio10": [["physio10_16.webp", 16, 6560]], "physio11": [["physio11_4.webp", 4, 26672], ["physio11_25.webp", 25, 17530]], "physio12": [["physio12_11.webp", 11, 9042], ["physio12_21.webp", 21, 21096]], "physio13": [["physio13_52.webp", 52, 29080], ["physio13_73.webp", 73, 11510]], "anat1": [["anat1_13.webp", 13, 6060], ["anat1_11.webp", 11, 3986]], "anat2": [["anat2_40.webp", 40, 13310], ["anat2_51.webp", 51, 11930]], "anat3": [["anat3_19.webp", 19, 16108], ["anat3_8.webp", 8, 10364]], "anat4": [["anat4_40.webp", 40, 7568], ["anat4_41.webp", 41, 7766]], "anat5": [["anat5_38.webp", 38, 14868], ["anat5_44.webp", 44, 8570]], "anat6": [["anat6_27.webp", 27, 16986], ["anat6_4.webp", 4, 14254]], "anat7": [["anat7_4.webp", 4, 7454], ["anat7_11.webp", 11, 6056]], "anat8": [["anat8_7.webp", 7, 23124], ["anat8_12.webp", 12, 13510]], "anat9": [["anat9_10.webp", 10, 6944]], "anat10": [["anat10_9.webp", 9, 10136], ["anat10_4.webp", 4, 7758]], "anat11": [["anat11_2.webp", 2, 27296], ["anat11_3.webp", 3, 10666]], "anat12": [["anat12_9.webp", 9, 16290], ["anat12_20.webp", 20, 13762]], "physics1": [["physics1_16.webp", 16, 8206]], "care1": [["care1_11.webp", 11, 16730], ["care1_16.webp", 16, 11000]], "care4": [["care4_18.webp", 18, 10648], ["care4_16.webp", 16, 20630]], "care5": [["care5_33.webp", 33, 13554], ["care5_21.webp", 21, 17366]], "care6": [["care6_28.webp", 28, 28230], ["care6_26.webp", 26, 22942]], "care7": [["care7_5.webp", 5, 18264]], "care8": [["care8_8.webp", 8, 7896], ["care8_32.webp", 32, 6800]], "care9": [["care9_37.webp", 37, 36720]], "path2": [["path2_15.webp", 15, 13542], ["path2_12.webp", 12, 43252]], "path3": [["path3_12.webp", 12, 29152], ["path3_16.webp", 16, 22302]], "path4": [["path4_10.webp", 10, 28676], ["path4_7.webp", 7, 10900]], "path5": [["path5_15.webp", 15, 33490]], "fund1": [["fund1_22.webp", 22, 11924], ["fund1_2.webp", 2, 22184]], "fund2": [["fund2_24.webp", 24, 10484], ["fund2_13.webp", 13, 14504]], "fund3": [["fund3_20.webp", 20, 20390], ["fund3_11.webp", 11, 10098]], "fund4": [["fund4_23.webp", 23, 9948], ["fund4_3.webp", 3, 15484]], "fund5": [["fund5_31.webp", 31, 16378], ["fund5_27.webp", 27, 14046]], "fund9": [["fund9_8.webp", 8, 12128], ["fund9_5.webp", 5, 13882]], "fund10": [["fund10_23.webp", 23, 9594], ["fund10_24.webp", 24, 14854]], "fund11": [["fund11_9.webp", 9, 23256]], "fund12": [["fund12_22.webp", 22, 16050], ["fund12_6.webp", 6, 22262]], "fund13": [["fund13_5.webp", 5, 25712]], "fund14": [["fund14_35.webp", 35, 9422], ["fund14_22.webp", 22, 7452]], "fund15": [["fund15_15.webp", 15, 11962], ["fund15_14.webp", 14, 9588]], "fund17": [["fund17_8.webp", 8, 16554]], "fund19": [["fund19_10.webp", 10, 15058]], "fund21": [["fund21_15.webp", 15, 10800], ["fund21_14.webp", 14, 9620]], "fund22": [["fund22_14.webp", 14, 16278], ["fund22_39.webp", 39, 18936]], "fund24": [["fund24_40.webp", 40, 18170]], "fund26": [["fund26_14.webp", 14, 5264], ["fund26_10.webp", 10, 5628]], "elec1": [["elec1_9.webp", 9, 10276], ["elec1_11.webp", 11, 9784]], "elec2": [["elec2_52.webp", 52, 17162], ["elec2_6.webp", 6, 10416]], "elec3": [["elec3_29.webp", 29, 15908], ["elec3_22.webp", 22, 16564]], "elec4": [["elec4_9.webp", 9, 17618], ["elec4_7.webp", 7, 11102]], "elec5": [["elec5_27.webp", 27, 11750], ["elec5_29.webp", 29, 13040]], "elec6": [["elec6_28.webp", 28, 17066]]};
-const STORE_KEY="facultyRadiologyV1", LEGACY_KEY="ayatStudyV1";
-/* This app used to keep its progress under the same key the ayat-study app uses, on the same origin,
-   so the two could overwrite each other. It has its own key now. On the first open with the new key
-   the old value is copied across once; the old key is left exactly as it is, because ayat-study
-   still reads it. */
-try{ if(!localStorage.getItem(STORE_KEY)){ var _old=localStorage.getItem(LEGACY_KEY); if(_old) localStorage.setItem(STORE_KEY,_old); } }catch(e){}
+const STORE_KEY="ayatStudyV1";
 let S={};
 try{S=JSON.parse(localStorage.getItem(STORE_KEY)||"{}")}catch(e){S={}}
 if(S.planNew){if(!S.plan){S.plan=S.planNew.plan;S.planV=S.planNew.planV;S.planStart=S.planNew.planStart}delete S.planNew}
 function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(S))}catch(e){}}
-function st(sid){ if(!S[sid])S[sid]={read:[],flash:{},quizBest:0,quizAtt:0,recall:{}}; return S[sid]; }
+function st(sid){ if(!S[sid])S[sid]={read:[],flash:{},quizBest:0,quizAtt:0,recall:{}}; return S[sid]}
 // migrate pilot single-lecture progress to per-lecture keys
 if(S.ct&&!S.ct1){S.ct1=S.ct;delete S.ct}
 if(S.bio&&!S.bio1){S.bio1=S.bio;delete S.bio}
@@ -235,18 +925,15 @@ function lecProgress(lid){
   const L=d.legacy;
   const c=s.quizAtt?s.quizBest:0;
   const e=pct(Object.keys(s.recall).filter(k=>s.recall[k]&&+k<L.recall).length,L.recall);
-  fl0=Math.round((c+e)/2);
- }
- return Math.max(nw,fl0);
-}
-function builtLecs(subj){ const r=[]; SUBJECTS[subj].titles.forEach((t,i)=>{const lid=subj+(i+1); if(DATA[lid])r.push(lid)}); return r; }
+  fl0=Math.round((c+e)/2)}
+ return Math.max(nw,fl0)}
+function builtLecs(subj){ const r=[]; SUBJECTS[subj].titles.forEach((t,i)=>{const lid=subj+(i+1); if(DATA[lid])r.push(lid)}); return r}
 function subjProgress(subj){
  const ls=builtLecs(subj);
  if(!ls.length)return 0;
- return Math.round(ls.reduce((a,l)=>a+lecProgress(l),0)/ls.length);
-}
-function headerHome(){ hdr.innerHTML=`<div class="hrow"><h1 style="font-size:19px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 84px)">Faculty of Radiology Level 2</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p>Semester 1 · Semester 2 · offline</p>`; }
-function headerSubj(sid){ const d=DATA[sid]; const subj=sid.replace(/\d+$/,''); const nsec=(d.sections||[]).length, nsl=Number(d.slides)>0?Number(d.slides):nsec; hdr.innerHTML=`<button class="back" onclick="goSubj('${subj}')">&#8592; Lectures</button><div class="hrow"><h1>${d.name}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${d.lec}<span dir="rtl" style="background:#fff;color:#5b3fa8;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap">${nsl} سلايد · ${nsec} سكشن</span></p>`; }
+ return Math.round(ls.reduce((a,l)=>a+lecProgress(l),0)/ls.length)}
+function headerHome(){ hdr.innerHTML=`<div class="hrow"><h1 style="font-size:19px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 84px)">Faculty of Radiology Level 2</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p>Semester 1 · Semester 2 · offline</p>`}
+function headerSubj(sid){ const d=DATA[sid]; const subj=sid.replace(/\d+$/,''); const nsec=(d.sections||[]).length, nsl=Number(d.slides)>0?Number(d.slides):nsec; hdr.innerHTML=`<button class="back" onclick="goSubj('${subj}')">&#8592; Lectures</button><div class="hrow"><h1>${d.name}</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">${d.lec}<span dir="rtl" style="background:#fff;color:#5b3fa8;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap">${nsl} سلايد · ${nsec} سكشن</span></p>`}
 
 function goHome(){cur=null;render()}
 window.goHome=goHome;
@@ -262,13 +949,11 @@ function home(){
  let h="";
  h+=`<button class="card subj" onclick="homeS1()"><h2>Semester 1</h2><div class="lec">7 subjects · 96 lectures in the app</div></button>`;
  h+=`<button class="card subj" onclick="homeS2Locked()"><h2>Semester 2<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#4c1d95" stroke-width="2.4" stroke-linecap="round" style="vertical-align:-2px;margin-left:4px"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></h2><div class="lec">مقفول مؤقتاً · locked</div></button>`;
- app.innerHTML=h;
-}
+ app.innerHTML=h}
 function homeS2Locked(){
  hdr.innerHTML=`<button class="back" onclick="goHome()">&#8592; Semesters</button><div class="hrow"><h1>Semester 2</h1></div><p>locked</p>`;
  app.innerHTML=`<div class="card" style="text-align:center;padding:26px 18px"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#5b3fa8" stroke-width="1.9" stroke-linecap="round" style="display:block;margin:0 auto"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg><h2 style="margin:12px 0 8px">Semester 2</h2><div dir="rtl" style="font-size:15.5px;line-height:1.8;color:#4c1d95">الترم التاني مقفول مؤقتاً - هيفتح قريب إن شاء الله.</div></div>`;
- window.scrollTo(0,0);
-}
+ window.scrollTo(0,0)}
 function homeS1(){
  headerHome();
  let h="";
@@ -277,11 +962,9 @@ function homeS1(){
   const nB=builtLecs(subj).length, nT=d.titles.length;
   h+=`<button class="card subj" onclick="goSubj('${subj}')">
     <h2>${d.name}</h2><div class="lec">${nB===nT?nT+" lectures":nB+" of "+nT+" lectures in the app"}</div>
-  </button>`;
- }
+  </button>`}
  h+=`<div class="footer-note">Content from your lecture slides only. Built from Semester 1 lectures.<br>Tap any English word for its Arabic translation · select a sentence for a paragraph translation.<br>Progress is saved on this device.</div>`;
- app.innerHTML=h;
-}
+ app.innerHTML=h}
 
 function picker(subj){
  const d=SUBJECTS[subj];
@@ -294,16 +977,13 @@ function picker(subj){
    h+=`<button class="card subj" onclick="goLec('${lid}')">
      <h2>Lecture ${i+1}</h2><div class="lec">${t}</div>
      <div class="pct">${dd.slides?dd.slides+" slides · ":""}${dd.quiz.length} quiz Qs · ${dd.recall.length} recall Qs</div>
-   </button>`;
-  }else{
+   </button>`}else{
    h+=`<div class="card subj" style="opacity:.55;cursor:default">
      <h2>Lecture ${i+1}</h2><div class="lec">${t}</div>
      <div class="pct">not in the app yet</div>
-   </div>`;
-  }
+   </div>`}
  });
- app.innerHTML=h;
-}
+ app.innerHTML=h}
 
 function tabsHtml(sid){
  const d=(typeof DATA!=="undefined"&&DATA[sid])||null;
@@ -315,14 +995,12 @@ function tabsHtml(sid){
  if(hasQuiz) t.push(["quiz","Quiz"]);
  if(hasRecall) t.push(["recall","Recall"]);
  t.push(["prog","Progress"]);
- return `<div class="tabs">`+t.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="setTab('${k}')">${l}</button>`).join("")+`</div>`;
-}
+ return `<div class="tabs">`+t.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="setTab('${k}')">${l}</button>`).join("")+`</div>`}
 
 function figHtml(fid){
  if(SVGS[fid])return `<div class="svgfig" data-svg="${fid}" onclick="openSvg(this.dataset.svg)"><button class="vexp" type="button">⤢ تكبير</button>${SVGS[fid]}</div><div class="figcap">${SVG_CAPS[fid]||""}</div>`;
  if(SCENES[fid])return `<div class="viewer" data-scene="${fid}"><div class="vtitle">${SCENES[fid].title}</div><div class="vhint">اسحب/ي للف · إصبعين للتكبير · اضغط/ي تكبير للشاشة الكاملة · drag to rotate, pinch to zoom, tap to enlarge</div></div><div class="figcap">${FIG_META[fid]||""}</div>`;
- return "";
-}
+ return ""}
 
 /* One frame for every figure: the picture itself, the app's own zoom control on the corner of the
    image, and a caption that names the figure. No slide page, no slide border, no "picture of slide
@@ -331,29 +1009,26 @@ const ZOOMICON='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="tru
 function figFrame(f){
  const cap=f.cap||"", src=f.src||f.img||"";
  return `<div class="figwrap"><img class="figimg" alt="${(cap||"").replace(/"/g,"")}" ${f.src?`src="${f.src}"`:`data-f="${src}"`}></div>`+
-   `<div class="figcaprow"><div class="figcap">${cap}</div><button class="figzoom" type="button" aria-label="تكبير الشكل" onclick="openPic('${src}','${f.src?"src":""}')">${ZOOMICON}</button></div>`;
-}
+   `<div class="figcaprow"><div class="figcap">${cap}</div><button class="figzoom" type="button" aria-label="تكبير الشكل" onclick="openPic('${src}','${f.src?"src":""}')">${ZOOMICON}</button></div>`}
 window.figFrame=figFrame;
 function figCard(f){
  if(!f)return "";
  if(typeof f==="string"){const inner=figHtml(f);return inner?`<div class="card figcard">${inner}</div>`:""}
  if(f.svg)return `<div class="card figcard"><div class="svgfig">${f.svg}</div>${f.cap?`<div class="figcap">${f.cap}</div>`:""}</div>`;
  if(f.src||f.img)return `<div class="card figcard">${figFrame(f)}</div>`;
- return "";
-}
+ return ""}
 window.figCard=figCard;
 
-function toggleLang(btn,secid){var card=btn.closest(".sec");var on=!card.classList.contains("show-ar");card.classList.toggle("show-ar",on);btn.classList.toggle("on",on);btn.setAttribute("aria-checked",on?"true":"false");var k=btn.querySelector(".knob");if(k)k.textContent=on?"\u0639":"EN";} window.toggleLang=toggleLang;
+function toggleLang(btn,secid){var card=btn.closest(".sec");var on=!card.classList.contains("show-ar");card.classList.toggle("show-ar",on);btn.classList.toggle("on",on);btn.setAttribute("aria-checked",on?"true":"false");var k=btn.querySelector(".knob");if(k)k.textContent=on?"\u0639":"EN"} window.toggleLang=toggleLang;
 
-function toggleTerm(el){ const n=el.nextElementSibling; n.style.display=n.style.display==="block"?"none":"block"; }
+function toggleTerm(el){ const n=el.nextElementSibling; n.style.display=n.style.display==="block"?"none":"block"}
 window.toggleTerm=toggleTerm;
 
 function picsFor(sid,i){
  const ps=PICS[sid]||[],n=DATA[sid].sections.length;let h="";
  ps.forEach((p,j)=>{if(Math.min(n-1,Math.floor((j+0.5)*n/ps.length))===i){
    const cap=(window.PICS_CAP&&window.PICS_CAP[p[0]])||(DATA[sid].sections[i]||{}).title_en||"";
-   h+=`<div class="card figcard">${figFrame({img:p[0],cap:cap})}</div>`;
- }});
+   h+=`<div class="card figcard">${figFrame({img:p[0],cap:cap})}</div>`}});
  return h}
 function openPic(src,inline){
  if(fullV)return;
@@ -361,8 +1036,7 @@ function openPic(src,inline){
  const o=document.createElement("div");o.id="vfull";
  o.innerHTML=`<div class="vfh"><div class="vft">Figure</div><button class="vfx" onclick="closeFull()">✕ إغلاق · Close</button></div><div class="svgsc"><div class="svgin"><img src="${url}" style="width:100%;display:block;border-radius:8px;background:#fff"></div></div><div class="svgz"><button onclick="picZ(-1)">−</button><button onclick="picZ(1)">+</button></div><div class="vfhint">اسحب/ي للتحريك · زرار + و − للتكبير · drag to pan, use + / − to zoom</div>`;
  document.body.appendChild(o);window.__vfull=1;history.pushState({vfull:1},"");
- fullV={V:null,o:o,z:1};picZ(0);
-}
+ fullV={V:null,o:o,z:1};picZ(0)}
 function picZ(d){if(!fullV)return;fullV.z=Math.max(1,Math.min(3,fullV.z+d*0.5));fullV.o.querySelector(".svgin").style.width=(fullV.z*92)+"vw"}
 window.openPic=openPic;
 function hydrate(){document.querySelectorAll('img[data-f]:not([src])').forEach(i=>{const v=window.FIGDATA&&FIGDATA[i.dataset.f];if(v)i.src=v})}
@@ -377,17 +1051,13 @@ function learn(sid){
    <div class="sechead"><h3>${sec.title_en}</h3><button class="langbtn ${arOn?'on':''}" role="switch" aria-checked="${arOn?'true':'false'}" aria-label="Arabic translation" onclick="toggleLang(this,'${sec.id}')"><span class="knob">${arOn?'ع':'EN'}</span></button></div>
    <div class="sec-ar-title">${sec.title_ar||""}</div>`;
   sec.blocks.forEach((b,i)=>{
-   h+=`<div class="blk" data-bid="${sec.id}-${i}">${b.en}<div class="arb">${b.ar}</div></div>`;
-  });
+   h+=`<div class="blk" data-bid="${sec.id}-${i}">${b.en}<div class="arb">${b.ar}</div></div>`});
   for(const f of sec.figs||[])h+=figCard(f);
   h+=picsFor(sid,secIdx++);
   if(sec.terms&&sec.terms.length){
-   h+=`<div class="chips">`+sec.terms.map(t=>`<button class="chip" onclick="toggleTerm(this)">${t[0]}</button><div class="termdef" style="display:none">${t[1]}<span class="ar">${t[2]||""}</span></div>`).join("")+`</div>`;
-  }
-  h+=`</div>`;
- }
- return h;
-}
+   h+=`<div class="chips">`+sec.terms.map(t=>`<button class="chip" onclick="toggleTerm(this)">${t[0]}</button><div class="termdef" style="display:none">${t[1]}<span class="ar">${t[2]||""}</span></div>`).join("")+`</div>`}
+  h+=`</div>`}
+ return h}
 
 
 
@@ -405,26 +1075,21 @@ function quiz(sid){
    <p class="small">Best score: ${s.quizBest}% · attempts: ${s.quizAtt}</p>
    <button class="btn" onclick="restartQuiz()">حاول/ي تاني · Retry</button></div>`;
   if(qmiss.length){
-   h+=`<div class="card"><b>راجع/ي الأسئلة دي:</b>`+qmiss.map(m=>`<div class="missed"><b>${m.q}</b><br>Correct: ${m.o[m.a]}<span class="ar" style="display:block;direction:rtl;text-align:right;color:#57534e">${m.w}</span></div>`).join("")+`</div>`;
-  }
-  return h;
- }
+   h+=`<div class="card"><b>راجع/ي الأسئلة دي:</b>`+qmiss.map(m=>`<div class="missed"><b>${m.q}</b><br>Correct: ${m.o[m.a]}<span class="ar" style="display:block;direction:rtl;text-align:right;color:#57534e">${m.w}</span></div>`).join("")+`</div>`}
+  return h}
  const q=Q[qi];
  let h=`<div class="card"><div class="prog">Question ${qi+1}/${Q.length} · score ${qscore}</div>
   <div class="q">${q.q}</div>`;
  q.o.forEach((op,i)=>{
   let cls="opt";
-  if(qlock){if(i===q.a)cls+=" ok";else if(i===q.sel)cls+=" bad";}
-  h+=`<button class="${cls}" ${qlock?"disabled":""} onclick="ans('${sid}',${i})">${op}</button>`;
- });
+  if(qlock){if(i===q.a)cls+=" ok";else if(i===q.sel)cls+=" bad"}
+  h+=`<button class="${cls}" ${qlock?"disabled":""} onclick="ans('${sid}',${i})">${op}</button>`});
  if(qlock){
   const right=q.sel===q.a;
   h+=`<div class="fb ${right?'ok':'bad'}">${right?'✅ Correct':'❌ Not quite'}<span class="ar">${q.w}</span></div>
-   <button class="btn" onclick="nextQ()">${qi+1===Q.length?'See result':'Next'}</button>`;
- }
- return h+`</div>`;
-}
-function ans(sid,i){ if(qlock)return; const q=DATA[sid].quiz[qi]; q.sel=i;qlock=true; if(i===q.a)qscore++;else qmiss.push(q); render(); }
+   <button class="btn" onclick="nextQ()">${qi+1===Q.length?'See result':'Next'}</button>`}
+ return h+`</div>`}
+function ans(sid,i){ if(qlock)return; const q=DATA[sid].quiz[qi]; q.sel=i;qlock=true; if(i===q.a)qscore++;else qmiss.push(q); render()}
 window.ans=ans;
 function nextQ(){qi++;qlock=false;render()}
 window.nextQ=nextQ;
@@ -432,7 +1097,7 @@ function restartQuiz(){qi=0;qscore=0;qmiss=[];qlock=false;DATA[cur].quiz.forEach
 window.restartQuiz=restartQuiz;
 
 /* ---------- recall ---------- */
-function getRdeck(sid){ if(!rdeck){rdeck=DATA[sid].recall.map((c,i)=>i)} return rdeck; }
+function getRdeck(sid){ if(!rdeck){rdeck=DATA[sid].recall.map((c,i)=>i)} return rdeck}
 function recall(sid){
  const d=DATA[sid], s=st(sid);
  const dk=getRdeck(sid);
@@ -441,23 +1106,19 @@ function recall(sid){
   rdeck=null;
   return `<div class="card center"><div class="score-big">Done</div>
   <p>You marked yourself right on ${done}/${d.recall.length} recall questions.</p>
-  <button class="btn" onclick="restartRecall()">Start over</button></div>`;
- }
+  <button class="btn" onclick="restartRecall()">Start over</button></div>`}
  const c=d.recall[dk[ri]];
  let h=`<div class="card"><div class="prog">Recall ${ri+1}/${dk.length} · answered right ${done}/${d.recall.length}</div>
   <div class="q">${c.q}</div>
   <p class="small">Answer out loud or in your head, then show the model answer and grade yourself honestly.</p>`;
  if(rshown){
   h+=`<div class="model">${c.a}<span class="ar" style="display:block;direction:rtl;text-align:right;margin-top:6px;color:#57534e">${c.w}</span></div>
-   <div class="fnav"><button class="no" onclick="recallAns('${sid}',false)">غلط / مش متأكد</button><button class="yes" onclick="recallAns('${sid}',true)">صح ✓</button></div>`;
- }else{
-  h+=`<button class="btn ghost" onclick="showRecall()">Show model answer</button>`;
- }
- return h+`</div>`;
-}
+   <div class="fnav"><button class="no" onclick="recallAns('${sid}',false)">غلط / مش متأكد</button><button class="yes" onclick="recallAns('${sid}',true)">صح ✓</button></div>`}else{
+  h+=`<button class="btn ghost" onclick="showRecall()">Show model answer</button>`}
+ return h+`</div>`}
 function showRecall(){rshown=true;render()}
 window.showRecall=showRecall;
-function recallAns(sid,ok){ const s=st(sid);const dk=getRdeck(sid); s.recall[dk[ri]]=ok;save(); ri++;rshown=false;render(); }
+function recallAns(sid,ok){ const s=st(sid);const dk=getRdeck(sid); s.recall[dk[ri]]=ok;save(); ri++;rshown=false;render()}
 window.recallAns=recallAns;
 function restartRecall(){ri=0;rshown=false;rdeck=null;render()}
 window.restartRecall=restartRecall;
@@ -483,19 +1144,16 @@ function noteData(sid){
   sc=sc/Math.sqrt(Math.max(4,tk.length))*3;
   let hits=0;
   tested.forEach(u=>{let m=0;for(const w of tk){if(u.indexOf(w)>=0)m++;if(m>=3)break}if(m>=3)hits++});
-  return {i:i,f:c.f,b:c.b,score:sc+Math.min(hits,6)*1.5,hits:hits};
- });
+  return {i:i,f:c.f,b:c.b,score:sc+Math.min(hits,6)*1.5,hits:hits}});
  cards.sort((a,b)=>b.score-a.score||a.i-b.i);
  const n=cards.length,c1=Math.max(1,Math.round(n*0.34)),c2=Math.max(c1+1,Math.round(n*0.7));
  cards.forEach((c,r)=>{c.tier=r<c1?1:(r<c2?2:3)});
  const terms=[];
  d.sections.forEach(sc=>(sc.terms||[]).forEach(tm=>{
   const w=nToks(tm[0]).concat(nToks(tm[1]).slice(0,2));let s=0;w.forEach(x=>{s+=(df[x]||0)});
-  terms.push({t:tm[0],e:tm[1],a:tm[2],s:s/Math.max(1,w.length)});
- }));
+  terms.push({t:tm[0],e:tm[1],a:tm[2],s:s/Math.max(1,w.length)})}));
  terms.sort((a,b)=>b.s-a.s);
- return NCACHE[sid]={cards:cards,terms:terms.slice(0,8)};
-}
+ return NCACHE[sid]={cards:cards,terms:terms.slice(0,8)}}
 function notes(sid){
  const nd=noteData(sid);
  const tiers=[[1,"★ الأهم · Must know"],[2,"مهم · Important"],[3,"تفاصيل · Extra"]];
@@ -506,14 +1164,11 @@ function notes(sid){
   const L=nd.cards.filter(c=>c.tier===tr);
   if(!L.length)continue;
   h+=`<div class="ntier">${lab}</div>`;
-  L.forEach(c=>{k++;h+=`<div class="note t${tr}"><div class="nq"><span class="nn">${k}</span>${c.f}</div><div class="na">${c.b}</div>${c.hits?`<span class="ntag">بيظهر في الكويز/التسميع × ${c.hits}</span>`:""}</div>`});
- }
+  L.forEach(c=>{k++;h+=`<div class="note t${tr}"><div class="nq"><span class="nn">${k}</span>${c.f}</div><div class="na">${c.b}</div>${c.hits?`<span class="ntag">بيظهر في الكويز/التسميع × ${c.hits}</span>`:""}</div>`})}
  h+=`</div>`;
  if(!notesTop&&nd.terms.length){
-  h+=`<div class="card"><div class="ntier" style="margin-top:0">مصطلحات أساسية · Key terms</div>`+nd.terms.map(x=>`<div class="nterm"><b>${x.t}</b> - ${x.e}<span class="ar">${x.a||""}</span></div>`).join("")+`</div>`;
- }
- return h;
-}
+  h+=`<div class="card"><div class="ntier" style="margin-top:0">مصطلحات أساسية · Key terms</div>`+nd.terms.map(x=>`<div class="nterm"><b>${x.t}</b> - ${x.e}<span class="ar">${x.a||""}</span></div>`).join("")+`</div>`}
+ return h}
 function toggleNotesTop(){notesTop=!notesTop;render()}
 window.toggleNotesTop=toggleNotesTop;
 
@@ -524,13 +1179,11 @@ function prog(sid){
  const rows=[["Recall answered right", rd, d.recall.length]];
  let h=`<div class="card"><h3 style="margin-top:0">Your progress</h3>`;
  for(const [l,n,m] of rows){
-  h+=`<div class="prow"><div class="lbl">${l}</div><div class="bar"><div style="width:${pct(n,m)}%"></div></div><div class="val">${n}/${m}</div></div>`;
- }
+  h+=`<div class="prow"><div class="lbl">${l}</div><div class="bar"><div style="width:${pct(n,m)}%"></div></div><div class="val">${n}/${m}</div></div>`}
  h+=`<div class="prow"><div class="lbl">Quiz best</div><div class="bar"><div style="width:${s.quizBest}%"></div></div><div class="val">${s.quizBest}%</div></div>`;
  h+=`<div class="stat-grid"><div class="s"><b>${s.quizAtt}</b><span>quiz attempts</span></div></div>`;
  h+=`<button class="btn ghost" onclick="resetProg('${sid}')">Reset progress for this lecture</button></div>`;
- return h;
-}
+ return h}
 function resetProg(sid){ if(confirm("Reset all progress for this lecture?")){S[sid]={read:[],flash:{},quizBest:0,quizAtt:0,recall:{}};save();render()} }
 window.resetProg=resetProg;
 
@@ -543,13 +1196,11 @@ function showPop(x,y,html){
  let lx=Math.max(12,Math.min(x-40,window.innerWidth-pw-12));
  let ly=y+18;
  pop.style.left=lx+"px"; pop.style.top="0px";
- pop.style.top=Math.min(ly,window.innerHeight-pop.offsetHeight-14)+"px";
-}
+ pop.style.top=Math.min(ly,window.innerHeight-pop.offsetHeight-14)+"px"}
 function hidePop(){pop.style.display="none"}
 window.hidePop=hidePop;
 document.addEventListener("click",function(e){
- if(pop.style.display==="block"&&!pop.contains(e.target)&&!e.target.classList.contains("chip"))hidePop();
-});
+ if(pop.style.display==="block"&&!pop.contains(e.target)&&!e.target.classList.contains("chip"))hidePop()});
 
 function cleanWord(w){return (w||"").toLowerCase().replace(/^[^a-z]+|[^a-z%]+$/g,"")}
 function lookupWord(w){
@@ -557,11 +1208,10 @@ function lookupWord(w){
  if(!w)return null;
  if(GLOS[w])return {term:w,ar:GLOS[w][0],en:GLOS[w][1]};
  if(w.endsWith("s")&&GLOS[w.slice(0,-1)]){const g=GLOS[w.slice(0,-1)];return{term:w.slice(0,-1),ar:g[0],en:g[1]}}
- return null;
-}
+ return null}
 function wordAtPoint(x,y){
  let node,off;
- if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(!r)return null;node=r.startContainer;off=r.startOffset;}
+ if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(!r)return null;node=r.startContainer;off=r.startOffset}
  else return null;
  if(!node||node.nodeType!==3)return null;
  const t=node.textContent;
@@ -572,8 +1222,7 @@ function wordAtPoint(x,y){
  const word=t.slice(a,b);
  const rest=t.slice(b).trimStart();
  const nw=(rest.match(/^[a-zA-Z\-']+/)||[""])[0];
- return {word:word,next:nw};
-}
+ return {word:word,next:nw}}
 app.addEventListener("click",function(e){
  const sec=e.target.closest(".sec,.flash,.q,.missed,.model,.opt");
  if(!sec)return;
@@ -583,10 +1232,8 @@ app.addEventListener("click",function(e){
  if(!w||!w.word||w.word.length<2)return;
  let hit=lookupWord(w.word+" "+w.next)||lookupWord(w.word);
  if(hit){
-  showPop(e.clientX,e.clientY,`<div class="par">${hit.ar}</div>${hit.en?`<div class="pen">${hit.term} - ${hit.en}</div>`:`<div class="pen">${hit.term}</div>`}<div class="prow2"><button onclick="speak('${hit.term.replace(/'/g,"")}')">🔊 نطق</button><button onclick="hidePop()">إغلاق</button></div>`);
- }else{
-  showPop(e.clientX,e.clientY,`<div class="par none">"${w.word}" مفيش ترجمة جاهزة ليها</div><div class="pen">القاموس بيغطي المصطلحات العلمية المهمة بس.</div><div class="prow2"><button onclick="speak('${w.word.replace(/'/g,"")}')">🔊 نطق</button><button onclick="hidePop()">إغلاق</button></div>`);
- }
+  showPop(e.clientX,e.clientY,`<div class="par">${hit.ar}</div>${hit.en?`<div class="pen">${hit.term} - ${hit.en}</div>`:`<div class="pen">${hit.term}</div>`}<div class="prow2"><button onclick="speak('${hit.term.replace(/'/g,"")}')">🔊 نطق</button><button onclick="hidePop()">إغلاق</button></div>`)}else{
+  showPop(e.clientX,e.clientY,`<div class="par none">"${w.word}" مفيش ترجمة جاهزة ليها</div><div class="pen">القاموس بيغطي المصطلحات العلمية المهمة بس.</div><div class="prow2"><button onclick="speak('${w.word.replace(/'/g,"")}')">🔊 نطق</button><button onclick="hidePop()">إغلاق</button></div>`)}
 });
 function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";speechSynthesis.speak(u)}catch(e){}}
 window.speak=speak;
@@ -605,12 +1252,9 @@ function onSelectEnd(e){
    const arb=blk.querySelector(".arb");
    if(arb){
     showPop(r.left+r.width/2,r.bottom,`<div class="par">${arb.textContent}</div><div class="pen">ترجمة الفقرة (معدّة مسبقاً من المحاضرة)</div><div class="prow2"><button onclick="hidePop()">إغلاق</button></div>`);
-    return;
-   }
+    return}
   }
-  showPop(r.left+r.width/2,r.bottom,`<div class="par none">مفيش ترجمة جاهزة للتحديد ده</div><div class="pen">الترجمة متاحة لكلمات القاموس وفقرات الشرح الرئيسية بس.</div><div class="prow2"><button onclick="hidePop()">إغلاق</button></div>`);
- },60);
-}
+  showPop(r.left+r.width/2,r.bottom,`<div class="par none">مفيش ترجمة جاهزة للتحديد ده</div><div class="pen">الترجمة متاحة لكلمات القاموس وفقرات الشرح الرئيسية بس.</div><div class="prow2"><button onclick="hidePop()">إغلاق</button></div>`)},60)}
 app.addEventListener("mouseup",onSelectEnd);
 app.addEventListener("touchend",onSelectEnd);
 
@@ -648,18 +1292,18 @@ function mkViewer(cont,sid,full){
  cam.position.set(0,0,dist);
  const ptrs=new Map();let lastD=0;
  const cv=renderer.domElement;cv.style.touchAction="none";
- cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});auto=false;if(idleT)clearTimeout(idleT);if(ptrs.size===1){t0=Date.now();p0={x:e.clientX,y:e.clientY};moved=0}else moved=99;});
+ cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});auto=false;if(idleT)clearTimeout(idleT);if(ptrs.size===1){t0=Date.now();p0={x:e.clientX,y:e.clientY};moved=0}else moved=99});
  cv.addEventListener("pointermove",e=>{
   if(!ptrs.has(e.pointerId))return;
   const p=ptrs.get(e.pointerId);
-  if(ptrs.size===1){ry+=(e.clientX-p.x)*0.012;rx+=(e.clientY-p.y)*0.012;rx=Math.max(-1.4,Math.min(1.4,rx));if(p0)moved=Math.max(moved,Math.hypot(e.clientX-p0.x,e.clientY-p0.y));}
+  if(ptrs.size===1){ry+=(e.clientX-p.x)*0.012;rx+=(e.clientY-p.y)*0.012;rx=Math.max(-1.4,Math.min(1.4,rx));if(p0)moved=Math.max(moved,Math.hypot(e.clientX-p0.x,e.clientY-p0.y))}
   p.x=e.clientX;p.y=e.clientY;
-  if(ptrs.size===2){const a=[...ptrs.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(lastD>0)dist=Math.max(dmin,Math.min(dmax,dist*lastD/d));lastD=d;}
+  if(ptrs.size===2){const a=[...ptrs.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(lastD>0)dist=Math.max(dmin,Math.min(dmax,dist*lastD/d));lastD=d}
  });
  function up(e){const single=ptrs.size===1;ptrs.delete(e.pointerId);if(ptrs.size<2)lastD=0;idleT=setTimeout(()=>auto=true,2600);
   if(!full&&e.type==="pointerup"&&single&&moved<8&&Date.now()-t0<450)openFull(sid)}
  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
- cv.addEventListener("wheel",e=>{e.preventDefault();dist=Math.max(dmin,Math.min(dmax,dist+e.deltaY*0.01*sz/6));auto=false;},{passive:false});
+ cv.addEventListener("wheel",e=>{e.preventDefault();dist=Math.max(dmin,Math.min(dmax,dist+e.deltaY*0.01*sz/6));auto=false},{passive:false});
  let visible=full;
  const io=full?null:new IntersectionObserver(en=>{visible=en[0].isIntersecting},{threshold:0.05});
  if(io)io.observe(cont);
@@ -677,13 +1321,11 @@ function mkViewer(cont,sid,full){
   labs.forEach(l=>{l.o.getWorldPosition(v);const dz=cam.position.distanceTo(v);q.copy(v).project(cam);
    l.e.style.left=((q.x+1)/2*w)+"px";l.e.style.top=((1-q.y)/2*h)+"px";
    const back=dz>cam.position.z+sz*0.05;l.e.classList.toggle("back",back);
-   if(l.ln){l.tg.getWorldPosition(v);q.copy(v).project(cam);const x2=(q.x+1)/2*w,y2=(1-q.y)/2*h;l.ln.setAttribute("x1",l.e.style.left.replace("px",""));l.ln.setAttribute("y1",l.e.style.top.replace("px",""));l.ln.setAttribute("x2",x2);l.ln.setAttribute("y2",y2);l.dt.setAttribute("cx",x2);l.dt.setAttribute("cy",y2);const op=back?0.3:1;l.ln.style.opacity=op;l.dt.style.opacity=op}});
- }
+   if(l.ln){l.tg.getWorldPosition(v);q.copy(v).project(cam);const x2=(q.x+1)/2*w,y2=(1-q.y)/2*h;l.ln.setAttribute("x1",l.e.style.left.replace("px",""));l.ln.setAttribute("y1",l.e.style.top.replace("px",""));l.ln.setAttribute("x2",x2);l.ln.setAttribute("y2",y2);l.dt.setAttribute("cx",x2);l.dt.setAttribute("cy",y2);const op=back?0.3:1;l.ln.style.opacity=op;l.dt.style.opacity=op}})}
  loop();
  function resize(){const w=cont.clientWidth,h=cont.clientHeight;if(!w||!h)return;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
  window.addEventListener("resize",resize);
- return {labs:labs,destroy(){dead=true;window.removeEventListener("resize",resize);if(io)io.disconnect();renderer.dispose();try{renderer.forceContextLoss()}catch(e){}cv.remove();ov.remove()},hot(i){const e=labs[i].e;e.classList.add("hot");setTimeout(()=>e.classList.remove("hot"),1800)}};
-}
+ return {labs:labs,destroy(){dead=true;window.removeEventListener("resize",resize);if(io)io.disconnect();renderer.dispose();try{renderer.forceContextLoss()}catch(e){}cv.remove();ov.remove()},hot(i){const e=labs[i].e;e.classList.add("hot");setTimeout(()=>e.classList.remove("hot"),1800)}}}
 function legendHTML(labs){return labs.map((l,i)=>`<button class="lchip" data-i="${i}"><b>${i+1}</b>${l.t}</button>`).join("")}
 function initViewer(el){
  const sid=el.dataset.scene;
@@ -693,8 +1335,7 @@ function initViewer(el){
  const eb=document.createElement("button");eb.className="vexp";eb.textContent="⤢ تكبير";eb.onclick=()=>openFull(sid);el.appendChild(eb);
  const V=mkViewer(cv,sid,false);if(!V)return;
  lg.innerHTML=legendHTML(V.labs);
- lg.addEventListener("click",e=>{const b=e.target.closest(".lchip");if(b)V.hot(+b.dataset.i)});
-}
+ lg.addEventListener("click",e=>{const b=e.target.closest(".lchip");if(b)V.hot(+b.dataset.i)})}
 let fullV=null;
 function openFull(sid){
  if(fullV)return;
@@ -706,24 +1347,21 @@ function openFull(sid){
  const V=mkViewer(o.querySelector(".vcv"),sid,true);
  const lg=o.querySelector(".vfl");lg.innerHTML=legendHTML(V.labs);
  lg.addEventListener("click",e=>{const b=e.target.closest(".lchip");if(b)V.hot(+b.dataset.i)});
- fullV={V:V,o:o};
-}
+ fullV={V:V,o:o}}
 function closeFull(){if(!fullV)return;if(history.state&&history.state.vfull){history.back();return}killFull()}
 function openSvg(fid){
  if(fullV)return;
  const o=document.createElement("div");o.id="vfull";
  o.innerHTML=`<div class="vfh"><div class="vft">Diagram</div><button class="vfx" onclick="closeFull()">✕ إغلاق · Close</button></div><div class="svgsc"><div class="svgin">${SVGS[fid]}</div></div><div class="svgz"><button onclick="svgZ(-1)">−</button><button onclick="svgZ(1)">+</button></div><div class="vfhint">${SVG_CAPS[fid]||""}<br>اسحب/ي للتحريك · زرار + و − للتكبير · drag to pan, use + / − to zoom</div>`;
  document.body.appendChild(o);window.__vfull=1;history.pushState({vfull:1},"");
- fullV={V:null,o:o,z:1};svgZ(0);
-}
+ fullV={V:null,o:o,z:1};svgZ(0)}
 function svgZ(d){if(!fullV)return;fullV.z=Math.max(1,Math.min(3,fullV.z+d*0.5));const i=fullV.o.querySelector(".svgin");i.style.width=(fullV.z*620)+"px"}
 function killFull(){if(!fullV)return;if(fullV.V)fullV.V.destroy();fullV.o.remove();fullV=null;window.__vfull=0}
 window.addEventListener("popstate",killFull);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeFull()});
 window.openFull=openFull;window.closeFull=closeFull;
 function initViewers(){
- document.querySelectorAll(".viewer:not([data-init])").forEach(el=>{el.dataset.init="1";initViewer(el)});
-}
+ document.querySelectorAll(".viewer:not([data-init])").forEach(el=>{el.dataset.init="1";initViewer(el)})}
 
 
 /* ---------- study plan ---------- */
@@ -739,8 +1377,7 @@ function planState(){
   for(let n=0;n<N;n++){
    let best=null,bv=-1;
    keys.forEach(k=>{ if(ptr[k]<tot[k]){const v=(tot[k]-ptr[k])/tot[k]; if(v>bv+1e-9){bv=v;best=k}} });
-   queue.push({s:best,l:ptr[best]});ptr[best]++;
-  }
+   queue.push({s:best,l:ptr[best]});ptr[best]++}
   const order=[6,0,1,2,3,4];
   S.plan={};
   for(let w=1;w<=PLAN_WEEKS;w++){
@@ -749,11 +1386,9 @@ function planState(){
    {let at=0;order.forEach((dd,di)=>{const c=Math.floor(items.length/6)+(di<items.length%6?1:0);for(let z=0;z<c;z++){const it=items[at++];S.plan[w][dd].push({s:it.s,l:it.l,done:false})}})}
    const by={};items.forEach(it=>{(by[it.s]=by[it.s]||[]).push(it.l+1)});
    const parts=keys.filter(k=>by[k]).map(k=>{const a=by[k];return SUBJECTS[k].short+" "+(a.length>1?a[0]+"-"+a[a.length-1]:a[0])});
-   if(parts.length)S.plan[w][5].push({s:"rev",l:-1,done:false,label:"مراجعة الأسبوع: "+parts.join(" + ")+" (كويز + تسميع)"});
-  }
+   if(parts.length)S.plan[w][5].push({s:"rev",l:-1,done:false,label:"مراجعة الأسبوع: "+parts.join(" + ")+" (كويز + تسميع)"})}
   S.planV=2;
-  save();
- }
+  save()}
  // migration (no reset): start date, auto-built Friday reviews
  if(!S.planStartFix){S.planStartFix=1;if(S.planStart==="2026-11-28")S.planStart="2026-11-21";save()}
  if(!S.planStart){const t=new Date();const add=-((t.getDay()+1)%7);const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()+add);S.planStart=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");save()}
@@ -770,15 +1405,12 @@ function planState(){
     let at=0;order.forEach((dd,di)=>{const c=Math.floor(items.length/6)+(di<items.length%6?1:0);for(let z=0;z<c;z++)np[w][dd].push(items[at++])});
     const by={};items.forEach(it=>{(by[it.s]=by[it.s]||[]).push(it.l+1)});
     const parts=keys.filter(k=>by[k]).map(k=>{const a=by[k].sort((x,y)=>x-y);return SUBJECTS[k].short+" "+(a.length>1?a[0]+"-"+a[a.length-1]:a[0])});
-    if(parts.length)np[w][5].push({s:"rev",l:-1,done:false,auto:true,label:"مراجعة الأسبوع: "+parts.join(" + ")+" (كويز + تسميع)"});
-   }
+    if(parts.length)np[w][5].push({s:"rev",l:-1,done:false,auto:true,label:"مراجعة الأسبوع: "+parts.join(" + ")+" (كويز + تسميع)"})}
    keep.forEach(it=>{(it.s==="rev"?np[1][5]:np[1][6]).push(it)});
-   S.plan=np;S.planStart="2026-11-28";
-  }
+   S.plan=np;S.planStart="2026-11-28"}
   save()}
  for(let w=1;w<=PLAN_WEEKS;w++){(S.plan[w][5]||[]).forEach(it=>{if(it.s==="rev"&&!it.lecs&&!it.custom&&typeof it.label==="string"&&it.label.indexOf("مراجعة الأسبوع")===0&&!it.auto)it.auto=true})}
- return S.plan;
-}
+ return S.plan}
 function pad2(n){return String(n).padStart(2,"0")}
 function planStartDate(){const a=(S.planStart||"").split("-").map(Number);return new Date(a[0],a[1]-1,a[2])}
 function dayDate(w,jsd){const o=DAYS.findIndex(d=>d[0]===jsd);const b=planStartDate();return new Date(b.getFullYear(),b.getMonth(),b.getDate()+(w-1)*7+o)}
@@ -790,25 +1422,21 @@ function dateInfo(){
  if(days<0)return {state:"before",week:1,jsd:td.getDay(),days};
  const wk=Math.floor(days/7)+1;
  if(wk>PLAN_WEEKS)return {state:"after",week:PLAN_WEEKS,jsd:td.getDay(),days};
- return {state:"in",week:wk,jsd:td.getDay(),days};
-}
+ return {state:"in",week:wk,jsd:td.getDay(),days}}
 function revLecs(w,it){
  if(it.lecs&&it.lecs.length)return it.lecs;
  const out=[];const p=S.plan[w];
  DAYS.forEach(([d])=>{if(d===5)return;(p[d]||[]).forEach(x=>{if(x.s!=="rev"&&x.done&&!out.some(o=>o.s===x.s&&o.l===x.l))out.push({s:x.s,l:x.l})})});
- return out;
-}
+ return out}
 function revText(lecs){
  const keys=Object.keys(SUBJECTS),by={};
  lecs.forEach(x=>{(by[x.s]=by[x.s]||[]).push(x.l+1)});
- return keys.filter(k=>by[k]).map(k=>SUBJECTS[k].short+" "+by[k].sort((a,b)=>a-b).join(","));
-}
+ return keys.filter(k=>by[k]).map(k=>SUBJECTS[k].short+" "+by[k].sort((a,b)=>a-b).join(","))}
 function revLabel(w,it){
  if(it.label&&!it.auto&&!it.lecs)return it.label;
  const l=revLecs(w,it);
  if(!l.length)return "مراجعة الأسبوع: لسه مفيش محاضرات متعلّم عليها «تم» (أو اختار/ي المحاضرات من تعديل اليوم)";
- return "مراجعة الأسبوع: "+revText(l).join(" + ")+" · "+l.length+(l.length===1?" lecture":" lectures")+" (كويز + تسميع)";
-}
+ return "مراجعة الأسبوع: "+revText(l).join(" + ")+" · "+l.length+(l.length===1?" lecture":" lectures")+" (كويز + تسميع)"}
 function planStats(){
  const p=planState();
  let done=0,total=0;
@@ -817,8 +1445,7 @@ function planStats(){
  const wk=di.week;
  let today=(di.state==="in"&&p[wk]&&p[wk][di.jsd])?p[wk][di.jsd].filter(s=>!s.done).length:0;
  if(di.state==="in"){const L=lateInfo().at[wk+"|"+di.jsd];if(L)today+=L.length}
- return {done,total,pct:pct(done,total),week:wk,today,state:di.state,start:planStartDate()};
-}
+ return {done,total,pct:pct(done,total),week:wk,today,state:di.state,start:planStartDate()}}
 function goPlan(){cur="plan";planWeek=planStats().week;planFormDay=null;planEdit=null;render();window.scrollTo(0,0)}
 window.goPlan=goPlan;
 function setWeek(w){planWeek=w;planFormDay=null;planEdit=null;render()}
@@ -842,11 +1469,8 @@ function lateInfo(){
    if(!tg)tg=slots[slots.length-1];
    const k=tg.w+"|"+tg.jd;
    (at[k]=at[k]||[]).push({w:w0,jd:jd0,i:i,it:it});
-   from[w0+"|"+jd0+"|"+i]=tg;
-  })});
- }
- return {at:at,from:from};
-}
+   from[w0+"|"+jd0+"|"+i]=tg})})}
+ return {at:at,from:from}}
 function planToggleLate(w,jsd,i){const p=planState();p[w][jsd][i].done=!p[w][jsd][i].done;save();render()}
 window.planToggleLate=planToggleLate;
 function planView(){
@@ -871,15 +1495,13 @@ function planView(){
   if(planFormDay===jsd){
    h+=`<div class="addbox"><select id="pf-subj" onchange="planLecOpts()"><option value="elec">Fundamentals of Electronics</option><option value="anat">Radiographic Anatomy</option><option value="path">Pathology 1</option><option value="physio">Physiology</option><option value="physics">Physics 1</option><option value="fund">Fundamentals of Radiography</option><option value="care">Patient Care</option><option value="rev">مراجعة / Review</option></select>
     <select id="pf-lec"></select>
-    <button class="btn" style="margin-top:6px;padding:10px" onclick="planAdd(${jsd})">أضف/ي لليوم ده</button></div>`;
-  }
+    <button class="btn" style="margin-top:6px;padding:10px" onclick="planAdd(${jsd})">أضف/ي لليوم ده</button></div>`}
   const lateL=LI.at[planWeek+"|"+jsd]||[];
   lateL.forEach(x=>{
    const s=x.it,lid=s.s+(s.l+1),inApp=!!DATA[lid];
    h+=`<div class="sess late"><div class="dot" style="background:#dc2626"></div><div class="si"><span class="ltag">متأخرة</span>${SUBJECTS[s.s].name} - Lec ${s.l+1}: ${LECTURES[s.s][s.l]}<small>من أسبوع ${x.w} · ${DAYS.find(d=>d[0]===x.jd)[1]}</small></div>
     ${inApp?`<button class="chk" style="background:var(--grad);color:#fff;border:0" onclick="goLec('${lid}')">افتح/ي</button>`:''}
-    <button class="chk" onclick="planToggleLate(${x.w},${x.jd},${x.i})">تم</button></div>`;
-  });
+    <button class="chk" onclick="planToggleLate(${x.w},${x.jd},${x.i})">تم</button></div>`});
   if(!list.length&&!lateL.length)h+=`<div class="small" style="margin:8px 0">مفيش جلسات - راحة 😌</div>`;
   list.forEach((s,i)=>{
    const label=s.s==="rev"?revLabel(planWeek,s):(SUBJECTS[s.s].name+" - Lec "+(s.l+1)+": "+LECTURES[s.s][s.l]);
@@ -888,13 +1510,10 @@ function planView(){
    h+=`<div class="sess ${s.done?'done':''}"><div class="dot"></div><div class="si">${label}<small>${s.s==="rev"?"مراجعة أسبوعية":(inApp?"موجودة في التطبيق ✅":"")}</small>${(LI.from[planWeek+"|"+jsd+"|"+i]&&!s.done)?`<small class="lnote">متأخرة ← ظاهرة في أسبوع ${LI.from[planWeek+"|"+jsd+"|"+i].w} يوم ${DAYS.find(d=>d[0]===LI.from[planWeek+"|"+jsd+"|"+i].jd)[1]}</small>`:""}</div>
     ${inApp?`<button class="chk" style="background:var(--grad);color:#fff;border:0" onclick="goLec('${lid}')">افتح/ي</button>`:''}
     <button class="chk" onclick="planToggle(${jsd},${i})">${s.done?'✓':'تم'}</button>
-    <button class="del" onclick="planDel(${jsd},${i})">حذف</button></div>`;
-  });
-  h+=`</div>`;
- }
+    <button class="del" onclick="planDel(${jsd},${i})">حذف</button></div>`});
+  h+=`</div>`}
  h+=`</div>`;
- return h;
-}
+ return h}
 function planForm(jsd){planEdit=null;planFormDay=(planFormDay===jsd?null:jsd);render();if(planFormDay!==null)planLecOpts()}
 window.planForm=planForm;
 function planLecOpts(){
@@ -903,36 +1522,31 @@ function planLecOpts(){
  let o="";
  if(subj==="rev")o=`<option value="-1">مراجعة عامة</option>`;
  else LECTURES[subj].forEach((l,i)=>{o+=`<option value="${i}">Lec ${i+1}: ${l}</option>`});
- sel.innerHTML=o;
-}
+ sel.innerHTML=o}
 window.planLecOpts=planLecOpts;
 function planAdd(jsd){
  const subj=document.getElementById("pf-subj").value;
  const lec=parseInt(document.getElementById("pf-lec").value,10);
  const p=planState();
  p[planWeek][jsd].push(subj==="rev"?{s:"rev",l:-1,done:false,label:"مراجعة عامة"}:{s:subj,l:lec,done:false});
- save();planFormDay=null;render();
-}
+ save();planFormDay=null;render()}
 window.planAdd=planAdd;
 function subjOpts(sel){return Object.keys(SUBJECTS).map(k=>`<option value="${k}"${k===sel?' selected':''}>${SUBJECTS[k].name}</option>`).join("")}
 function planEditorHTML(jsd){
  const e=planEdit,fri=(jsd===5);
  let h=`<div class="addbox" style="border:2px solid #fbbf24"><div class="small" dir="rtl" style="text-align:right;margin-bottom:6px">${fri?"مراجعة الجمعة: اختار/ي المحاضرات اللي هتراجعها (الافتراضي: اللي عليها «تم» الأسبوع ده).":"اختار/ي عدد المحاضرات واللي هتذاكرها اليوم ده. احذف/ي صف أو ضيف/ي صف."}</div>`;
  e.rows.forEach((r,i)=>{
-  h+=`<div style="display:flex;gap:6px;margin:6px 0;align-items:center"><select style="flex:1;min-width:0" onchange="planEditSet(${i},'s',this.value)">${subjOpts(r.s)}</select><select style="flex:1.4;min-width:0" onchange="planEditSet(${i},'l',this.value)">${LECTURES[r.s].map((l,j)=>`<option value="${j}"${j===r.l?' selected':''}>Lec ${j+1}: ${l}</option>`).join("")}</select><button class="del" onclick="planEditDel(${i})">حذف</button></div>`;
- });
+  h+=`<div style="display:flex;gap:6px;margin:6px 0;align-items:center"><select style="flex:1;min-width:0" onchange="planEditSet(${i},'s',this.value)">${subjOpts(r.s)}</select><select style="flex:1.4;min-width:0" onchange="planEditSet(${i},'l',this.value)">${LECTURES[r.s].map((l,j)=>`<option value="${j}"${j===r.l?' selected':''}>Lec ${j+1}: ${l}</option>`).join("")}</select><button class="del" onclick="planEditDel(${i})">حذف</button></div>`});
  if(!e.rows.length)h+=`<div class="small" style="margin:6px 0">${fri?"مفيش محاضرات مختارة، هتتبني تلقائي من اللي عليه «تم».":"اليوم ده هيبقى راحة."}</div>`;
  h+=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="chk" onclick="planEditAdd()">+ محاضرة</button>${fri?`<button class="chk" onclick="planEditAuto()">رجّع/ي تلقائي</button>`:''}<button class="btn" style="flex:1;padding:8px" onclick="planEditSave()">حفظ</button><button class="chk" onclick="planEditCancel()">إلغاء</button></div></div>`;
- return h;
-}
+ return h}
 function planEditOpen(jsd){
  if(planEdit&&planEdit.jsd===jsd){planEdit=null;render();return}
  const p=planState(),list=p[planWeek][jsd]||[];planFormDay=null;
  let rows;
  if(jsd===5){const it=list.find(x=>x.s==="rev");rows=it?revLecs(planWeek,it).map(x=>({s:x.s,l:x.l})):[]}
  else rows=list.filter(x=>x.s!=="rev").map(x=>({s:x.s,l:x.l}));
- planEdit={jsd,rows};render();
-}
+ planEdit={jsd,rows};render()}
 window.planEditOpen=planEditOpen;
 function planEditSet(i,k,v){const r=planEdit.rows[i];if(k==="s"){r.s=v;r.l=0}else r.l=parseInt(v,10);render()}
 function planEditDel(i){planEdit.rows.splice(i,1);render()}
@@ -945,13 +1559,10 @@ function planEditSave(){
   const it=old.find(x=>x.s==="rev");
   const lecs=planEdit.rows.map(r=>({s:r.s,l:r.l}));
   if(it){if(lecs.length){it.lecs=lecs;it.auto=false}else{delete it.lecs;it.auto=true;delete it.custom}}
-  else p[planWeek][5].push({s:"rev",l:-1,done:false,auto:!lecs.length,lecs:lecs.length?lecs:undefined});
- }else{
+  else p[planWeek][5].push({s:"rev",l:-1,done:false,auto:!lecs.length,lecs:lecs.length?lecs:undefined})}else{
   const nl=planEdit.rows.map(r=>{const o=old.find(x=>x.s===r.s&&x.l===r.l);return {s:r.s,l:r.l,done:o?!!o.done:false}});
-  p[planWeek][j]=nl.concat(old.filter(x=>x.s==="rev"));
- }
- planEdit=null;save();render();
-}
+  p[planWeek][j]=nl.concat(old.filter(x=>x.s==="rev"))}
+ planEdit=null;save();render()}
 window.planEditSet=planEditSet;window.planEditDel=planEditDel;window.planEditAdd=planEditAdd;window.planEditAuto=planEditAuto;window.planEditCancel=planEditCancel;window.planEditSave=planEditSave;
 function planToggle(jsd,i){const p=planState();p[planWeek][jsd][i].done=!p[planWeek][jsd][i].done;save();render()}
 window.planToggle=planToggle;
@@ -979,7 +1590,7 @@ function tourStart(){tourI=0;showTourStep()}
 window.tourStart=tourStart;
 function showTourStep(){
  const s=TOUR[tourI];
- if(s.go){if(s.go==="home"){if(cur)goHome()}else if(s.go==="plan"){if(cur!=="plan")goPlan()}else if(typeof s.go==="string"){if(cur!==s.go)goSubj(s.go.slice(5))}else if(cur!==s.go[0]||tab!==s.go[1])goLec(s.go[0],s.go[1]);}
+ if(s.go){if(s.go==="home"){if(cur)goHome()}else if(s.go==="plan"){if(cur!=="plan")goPlan()}else if(typeof s.go==="string"){if(cur!==s.go)goSubj(s.go.slice(5))}else if(cur!==s.go[0]||tab!==s.go[1])goLec(s.go[0],s.go[1])}
  setTimeout(()=>{
   $("#tourbg").style.display="block";
   const card=$("#tourcard");
@@ -999,14 +1610,10 @@ function showTourStep(){
     const ch=card.offsetHeight;
     let top=r.bottom+14;
     if(top+ch>window.innerHeight-10)top=Math.max(10,r.top-ch-14);
-    card.style.top=top+"px";
-   },420);
-  }else{
+    card.style.top=top+"px"},420)}else{
    hl.style.display="none";
-   card.style.top="30%";
-  }
- },s.go?380:60);
-}
+   card.style.top="30%"}
+ },s.go?380:60)}
 function tourNext(){tourI++;if(tourI>=TOUR.length){tourEnd();return}showTourStep()}
 window.tourNext=tourNext;
 function tourEnd(){$("#tourbg").style.display="none";$("#tourhl").style.display="none";$("#tourcard").style.display="none";S.tourDone=true;save();goHome()}
@@ -1018,8 +1625,7 @@ function render(){
  if(cur==="plan"){
   hdr.innerHTML=`<button class="back" onclick="goHome()">&#8592; All subjects</button><div class="hrow"><h1>Study plan</h1><button class="tourbtn" onclick="tourStart()">؟ جولة</button></div><p>جدول المذاكرة الأسبوعي</p>`;
   app.innerHTML=planView();
-  return;
- }
+  return}
  headerSubj(cur);
  if(tab==="cards")tab="learn";let body="";
  if(tab==="learn")body=learn(cur);
@@ -1029,8 +1635,7 @@ function render(){
  else if(tab==="notes")body=notes(cur);
  else body=prog(cur);
  app.innerHTML=tabsHtml(cur)+body;
- initViewers();
-}
+ initViewers()}
 render();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!planEdit&&(cur==="plan"||!cur))render()});
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}

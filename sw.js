@@ -19,7 +19,7 @@
    - Cache lookups fall back to the same path with the query string ignored, so a file that was
      cached under one ?v= is still served when the page asks for another.
 */
-const BUILD = "2026-12-21T1400";
+const BUILD = "2026-12-20T1549";
 const CACHE = "ayatstudy-" + BUILD;
 const PREFIX = "ayatstudy-";
 
@@ -32,6 +32,12 @@ const CORE = [
   "icon-512.svg",
   "icon-maskable-512.svg",
   "figs.js",
+  "plush-night.png",
+  "wool-night.png",
+  "felt-dense-night.png",
+  "felt-row-night.png",
+  "felt-row-light.png",
+  "felt-night.png",
   "back.js",
   "content-sync.js",
   "content-config.json",

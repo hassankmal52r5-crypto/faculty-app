@@ -418,7 +418,9 @@ try { if (typeof window.render === "function") window.render(); } catch (e) {}
       ".card.subj[onclick*=\"goSem(2)\"]::after,.card.subj[onclick*=\"homeS2Locked()\"]::after{content:\"\";position:absolute;left:25px;top:50%;" +
         "transform:translateY(-50%);width:20px;height:20px;background:#5b3fa8}" +
       ".card.subj[onclick*=\"goSem(1)\"]::after,.card.subj[onclick*=\"homeS1()\"]::after{-webkit-mask:" + mask(I.stack) + ";mask:" + mask(I.stack) + "}" +
-      ".card.subj[onclick*=\"goSem(2)\"]::after,.card.subj[onclick*=\"homeS2Locked()\"]::after{background:#64748b;-webkit-mask:" + mask(I.lock) + ";mask:" + mask(I.lock) + "}";
+      ".card.subj[onclick*=\"goSem(2)\"]::after,.card.subj[onclick*=\"homeS2Locked()\"]::after{background:#475569;-webkit-mask:" + mask(I.stack) + ";mask:" + mask(I.stack) + "}" +
+      "html[data-theme=\"night\"] .card.subj[onclick*=\"goSem(2)\"]::before{background:#2a2352!important}" +
+      "html[data-theme=\"night\"] .card.subj[onclick*=\"goSem(2)\"]::after{background:#a8b6c8!important}";
     var st = document.createElement("style");
     st.id = "fac-look";
     st.textContent = css;

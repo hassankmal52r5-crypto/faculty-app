@@ -1,0 +1,375 @@
+{
+ "build": "2026-12-24T0040",
+ "total": 92,
+ "bytes": 6154304,
+ "files": {
+  "15-sem2-core.js": {
+   "sha1": "a36573199e3ff6097f79f1d8b4a326abf09dee4c",
+   "bytes": 49769
+  },
+  "16-sem2-path2-1.js": {
+   "sha1": "ac2c2fb13195cd2f1a8427c1af9f1e93f60b3f23",
+   "bytes": 48099
+  },
+  "17-sem2-path2-2.js": {
+   "sha1": "6f88767bbed5ee560f5a9c49d2fdf9848179438f",
+   "bytes": 72513
+  },
+  "README.md": {
+   "sha1": "3ff308f54d8e1090a2c415a18d3bf82f2169a795",
+   "bytes": 13
+  },
+  "apple-touch-icon.png": {
+   "sha1": "b6e540d04ed29b43d847d268a47f6cf7bb576fc0",
+   "bytes": 29456
+  },
+  "back.js": {
+   "sha1": "431c69a9c60c7e0154c97de3c889596c3711e5c5",
+   "bytes": 4766
+  },
+  "content-config.json": {
+   "sha1": "7a48f883ce31f1b049b1243fc328a04e294a4621",
+   "bytes": 240
+  },
+  "content-manifest.json": {
+   "sha1": "b44fb1ef9d6887aaf0a996de615ac975ea82f6f8",
+   "bytes": 5308
+  },
+  "content-sync.js": {
+   "sha1": "9d5d987d887311b82d402647f01b767fc6d1f159",
+   "bytes": 6655
+  },
+  "felt-dense-night.png": {
+   "sha1": "28f0e3091d1187c9243ff272fbce37fc86e4d672",
+   "bytes": 242567
+  },
+  "felt-night.png": {
+   "sha1": "33d4b24b1dd4cd759561f2e6414bddee701332a2",
+   "bytes": 11073
+  },
+  "felt-row-light.png": {
+   "sha1": "c91fc8b962878c178e7f92863fb182ac80d0172e",
+   "bytes": 45524
+  },
+  "felt-row-night.png": {
+   "sha1": "5d9a4e849aee694191f474daefc930a9ff1412c3",
+   "bytes": 38213
+  },
+  "figs.js": {
+   "sha1": "5261c5c2cc5b1c8c6b266372b15b67c0dac087b7",
+   "bytes": 1742
+  },
+  "icon-192.png": {
+   "sha1": "7bceac1531d534d6f240ba2b3eec3b017b7c8b25",
+   "bytes": 30127
+  },
+  "icon-192.svg": {
+   "sha1": "eba9ccbc7f8fcf7765ddddae1024d92af385f555",
+   "bytes": 687
+  },
+  "icon-48.png": {
+   "sha1": "91356a8a5d2472745bf13625b5726eed62bd70a5",
+   "bytes": 3586
+  },
+  "icon-512.png": {
+   "sha1": "44d2475533f6b0c153d588500f45660b1ca30c2a",
+   "bytes": 141404
+  },
+  "icon-512.svg": {
+   "sha1": "ad5352b6a30dd5c8fc472cddb0d6b0c86a2130b5",
+   "bytes": 687
+  },
+  "icon-96.png": {
+   "sha1": "2a99e7db3f6d1c4aec9bd458ace7aa2c1405401c",
+   "bytes": 10601
+  },
+  "icon-maskable-512.svg": {
+   "sha1": "6babc03c1f09aa6cb344af45fdb005afbde27a0e",
+   "bytes": 684
+  },
+  "index.html": {
+   "sha1": "99f062333bc2a3af0121e5d46714705827ec7932",
+   "bytes": 1210490
+  },
+  "main/sem2-phys-3.js": {
+   "sha1": "dc8ede95d981eb6af93dbe264b28eab8053dc850",
+   "bytes": 10925
+  },
+  "main/sem2-phys-4.js": {
+   "sha1": "d8a7ace674ccfa296d46a8f333f95d626baf0c1c",
+   "bytes": 14149
+  },
+  "manifest.webmanifest": {
+   "sha1": "f09f07a600eefbc498f9a43489a5efd800035d9b",
+   "bytes": 722
+  },
+  "plush-night.png": {
+   "sha1": "6c5f4fbef009c10c69e11c4c1aff97e1b7173df4",
+   "bytes": 246097
+  },
+  "s1-anat-b.js": {
+   "sha1": "7e96a929bc5a125c285155310f3ed70661bb90d7",
+   "bytes": 105039
+  },
+  "s1-anat.js": {
+   "sha1": "8dca8ed3d4a5ee9d1e085a21b32c9fca2d6aa42a",
+   "bytes": 86013
+  },
+  "s1-care-b.js": {
+   "sha1": "55264583f277b6c535606115b5bd72cdec9c351b",
+   "bytes": 83485
+  },
+  "s1-care.js": {
+   "sha1": "63942c7e8d19b512c9c6d47d093f5d0660996620",
+   "bytes": 156672
+  },
+  "s1-elec.js": {
+   "sha1": "182f0891a1fd123b06f6993e2f9b14496994eea7",
+   "bytes": 173887
+  },
+  "s1-fund-b.js": {
+   "sha1": "3806495cd36a6bed39f55e51ec16611430f73d0e",
+   "bytes": 187949
+  },
+  "s1-fund.js": {
+   "sha1": "df846441ba188ba4d5c87bc7bbc9ebef026f42ea",
+   "bytes": 229371
+  },
+  "s1-path.js": {
+   "sha1": "9b33865702ebbac0885c8cc74f6eaa833bbbbc04",
+   "bytes": 137126
+  },
+  "s1-physics-01.js": {
+   "sha1": "4ca9c383eddc788ed301bd322effa4716565655b",
+   "bytes": 23955
+  },
+  "s1-physics-02.js": {
+   "sha1": "fb78b8039ed23945ea70184b59e90a45a9246a9c",
+   "bytes": 24795
+  },
+  "s1-physics-03.js": {
+   "sha1": "be11c311ba46a2aa47360c829e378147002be24c",
+   "bytes": 32452
+  },
+  "s1-physics-04.js": {
+   "sha1": "553204e1495f03dd6c7157d58fb03eab6b9eb234",
+   "bytes": 27874
+  },
+  "s1-physics-05.js": {
+   "sha1": "6af22e21de2c63f5977023f4b5253e81ec0e83d1",
+   "bytes": 25575
+  },
+  "s1-physics-06.js": {
+   "sha1": "b38916d509c985fadd470a9cac1f1269bdb6c8a4",
+   "bytes": 39393
+  },
+  "s1-physics-07.js": {
+   "sha1": "c325294a58562fcb864d9842372629103c9e64b4",
+   "bytes": 31878
+  },
+  "s1-physics-08.js": {
+   "sha1": "4500afaa7f9606e049cf63b801378d6fb6a550dc",
+   "bytes": 29715
+  },
+  "s1-physics-09.js": {
+   "sha1": "1849f2ed5c93f69a615e9182e99c158c62a4639f",
+   "bytes": 25794
+  },
+  "s1-physics-10.js": {
+   "sha1": "a8287c23a8aac87b1685dc227f703345d11eaa7b",
+   "bytes": 26931
+  },
+  "s1-physics-11.js": {
+   "sha1": "af4723df634e9b8723af9c196690533b49a92b3b",
+   "bytes": 28399
+  },
+  "s1-physics-12.js": {
+   "sha1": "72480e80aca7a99fa24beceff92f56131e4ddc38",
+   "bytes": 24686
+  },
+  "s1-physics-13.js": {
+   "sha1": "ade017fb5d213407b385ecf404884b760d6d9a36",
+   "bytes": 25379
+  },
+  "s1-physics-14.js": {
+   "sha1": "4165e3df6b99b59d3290d0cbed9ceeaa7aed2a01",
+   "bytes": 23210
+  },
+  "s1-physics-15.js": {
+   "sha1": "a94ce3ea1d41d6df33351544f32e27fe8321309b",
+   "bytes": 42776
+  },
+  "s1-physics-16.js": {
+   "sha1": "b0272b0b66d523ae6dd93fa2d8aaae0ccd764cbc",
+   "bytes": 12571
+  },
+  "s1-physics-17.js": {
+   "sha1": "cee37851c9162fefbec84c466d09c5784b0c2dc4",
+   "bytes": 29595
+  },
+  "s1-physio-b.js": {
+   "sha1": "a65d8256da7f3396addb20f3311ffa97ab4f46e3",
+   "bytes": 118439
+  },
+  "s1-physio.js": {
+   "sha1": "238e73ea82ab194eaf4e2af747c69256eee355cb",
+   "bytes": 220304
+  },
+  "sem2-boot.js": {
+   "sha1": "bf036289e3e09d6fcc5d6b273371586b907821f0",
+   "bytes": 10664
+  },
+  "sem2-comm-1.js": {
+   "sha1": "57b6d532fc20d63beb336ab787bf1ce1e690ce30",
+   "bytes": 46463
+  },
+  "sem2-comm-2.js": {
+   "sha1": "a0e13803d48116d24e708a287a01c9fd5e3ea1dc",
+   "bytes": 50416
+  },
+  "sem2-comm-3.js": {
+   "sha1": "f809d6603b69d1217e802934eadc7be90e4d058b",
+   "bytes": 49945
+  },
+  "sem2-instr-1.js": {
+   "sha1": "613406ed9bdfe3a10cee306aa5a949abb7e203f1",
+   "bytes": 56542
+  },
+  "sem2-instr-2.js": {
+   "sha1": "e245e85cdc6f1a76b3807ca63ffeaf98c6164de3",
+   "bytes": 22432
+  },
+  "sem2-path2-3.js": {
+   "sha1": "bdf4537b1824baf8ac4bf2a982d6044b87899de8",
+   "bytes": 32646
+  },
+  "sem2-path2-4.js": {
+   "sha1": "19875a8fe8122ab1c4840b0b52944804ddfd4d7d",
+   "bytes": 28572
+  },
+  "sem2-phys-01.js": {
+   "sha1": "361ad44507d5ae4c1f233245f16887519391c49e",
+   "bytes": 28178
+  },
+  "sem2-phys-02.js": {
+   "sha1": "c55d09af490c4dee766be14293cf0586dddcaf8e",
+   "bytes": 25615
+  },
+  "sem2-phys-03.js": {
+   "sha1": "c17765ac03524a79e9739d4bd84b9595274e0339",
+   "bytes": 42855
+  },
+  "sem2-phys-04.js": {
+   "sha1": "7f7ba8ec9c0fae3b3d5261b7483fb8c668d63bdb",
+   "bytes": 19171
+  },
+  "sem2-phys-05.js": {
+   "sha1": "7227c8274fe7ab47b173d2f077cabff65fa373ea",
+   "bytes": 37977
+  },
+  "sem2-phys-06.js": {
+   "sha1": "4862cbec5e73eda16a2615eb48b9be530865f99d",
+   "bytes": 24916
+  },
+  "sem2-phys-07.js": {
+   "sha1": "91f95980658a795c234becedeccdb78ac0b032b6",
+   "bytes": 22061
+  },
+  "sem2-phys-08.js": {
+   "sha1": "85ba1c292244e95c13102edfc92a058d6c480127",
+   "bytes": 30537
+  },
+  "sem2-phys-09.js": {
+   "sha1": "661ffb0ea0f166a844a9cd0555be4225203cd8dc",
+   "bytes": 16115
+  },
+  "sem2-phys-10.js": {
+   "sha1": "ad6bfca456c9fd41fa33212f4872b5717686b397",
+   "bytes": 17938
+  },
+  "sem2-phys-11.js": {
+   "sha1": "db5686d1917fa70596667788762e1a2d29c1468a",
+   "bytes": 24920
+  },
+  "sem2-phys-12.js": {
+   "sha1": "dfa62ae8e571c00c12c8f587a2c27253c61aa23f",
+   "bytes": 20475
+  },
+  "sem2-prot-1.js": {
+   "sha1": "5218e37714ebffd25ca674873a4c4e7208c4d500",
+   "bytes": 57934
+  },
+  "sem2-prot-2.js": {
+   "sha1": "be9fefa8bb6d10ea56454a46b33bd8a49dd736e6",
+   "bytes": 83081
+  },
+  "sem2-prot-3.js": {
+   "sha1": "69c09dfb2be63cc1bcc54997e2e60b6dbb544be5",
+   "bytes": 73522
+  },
+  "sem2-prot-4.js": {
+   "sha1": "62918e440095dae52bdbcb0dd22ebc2cd245dbf6",
+   "bytes": 73974
+  },
+  "sem2-prot-5.js": {
+   "sha1": "1f9da737b7a2b994c3ab584e754d5e16f6ae1db0",
+   "bytes": 96156
+  },
+  "sem2-prot-6.js": {
+   "sha1": "1a203d96d77f6ea0e40faf7bed0a2ef8e58cb8a9",
+   "bytes": 74731
+  },
+  "sem2-sect-1.js": {
+   "sha1": "5b73d90e3c88eb3520d91d13b7f3e6d74f8a5a16",
+   "bytes": 26771
+  },
+  "sem2-sect-2.js": {
+   "sha1": "a2e9b6647d672c1ef64f291085e64b64209fd99d",
+   "bytes": 71177
+  },
+  "sem2-sect-3.js": {
+   "sha1": "d36951bd1bb7569c606049d5fcbfff4653467ea5",
+   "bytes": 68054
+  },
+  "sem2-sect-4.js": {
+   "sha1": "4557116442a78b96f7bb38e076468c3d2df7ff58",
+   "bytes": 65397
+  },
+  "sem2-sect-5.js": {
+   "sha1": "ffef50b22d42a7eab58392f1ff83c4dd749b28a4",
+   "bytes": 34399
+  },
+  "sem2-tech-1.js": {
+   "sha1": "8b5f50292b9080f74ef0a84d1483cf20638275cf",
+   "bytes": 105956
+  },
+  "sem2-tech-2.js": {
+   "sha1": "f61a4db17bf42bb5c509cc0f2cdd5c2ed8e2b815",
+   "bytes": 102950
+  },
+  "sem2-tech-3.js": {
+   "sha1": "793b235f3f2eb448441c1ffde26792150a6dd97c",
+   "bytes": 128364
+  },
+  "sem2-tech-4.js": {
+   "sha1": "2d812919e9a8c4cf3ca224df0a29916bdb6c23ca",
+   "bytes": 1859
+  },
+  "sem2-tech-4b.js": {
+   "sha1": "fb34bd015148cabf203f9bdd8abd87709a27a1e4",
+   "bytes": 74730
+  },
+  "splash-icon.png": {
+   "sha1": "1c2bfa036c020f60800f13f1227ab5f73f4ecc34",
+   "bytes": 27397
+  },
+  "sw.js": {
+   "sha1": "c709f8bc61c7053be400c7e93bb8eabdb255899a",
+   "bytes": 11700
+  },
+  "wool-night.png": {
+   "sha1": "59e949dff6e638e50c0b9459310b2e782ad81986",
+   "bytes": 168354
+  }
+ }
+}
