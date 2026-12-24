@@ -1,1 +1,6 @@
-{"versionName":"1.2.2","versionCode":22,"apk":"apk/faculty-radiology-2-1.2.2-lite.apk"}
+{
+ "versionCode": 24,
+ "versionName": "1.2.3",
+ "apk": "apk/faculty-radiology-2-1.2.3.apk",
+ "note": "content inside the package; updates arrive quietly"
+}
