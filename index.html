@@ -587,13 +587,46 @@ html[data-theme="night"] .card.subj[onclick*="goSem(2)"]::after{background:#a8b6
   var API = "https://my3go-gate.jinoposlab.workers.dev";
   var APP = "faculty-night";
   var K_ACC = "fn.acc", K_DEV = "fn.dev", K_REQ = "fn.req", K_TH = "fn.th", K_JOKE = "fn.joke";
-  var watch = null;
+  /* the retry record: the attempt number, the clock the next attempt opens on, the last three
+     quips (a repeat is refused before it is sent), his reply, and whether it has been read */
+  var K_ATT = "fn.att", K_TRIES = "fn.tries", K_HIST = "fn.hist", K_AT = "fn.at",
+      K_UNTIL = "fn.until", K_REPLY = "fn.reply", K_SEEN = "fn.seen", K_STOP = "fn.stop",
+      K_NOTE = "fn.note";
+  var watch = null, vtick = null;
   var JOKE_MAX = 280;
+  /* after a rejection the door opens again after one minute, and after two minutes for every
+     attempt past the second. A day holds at most three attempts per device, which is what keeps
+     a two-minute door from becoming a flood. */
+  var COOL = [1, 2], CAP = 3, DAY = 864e5;
   var MOON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8Z" fill="#c4b5fd"/></svg>';
   function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")}
 
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); return v} catch (e) { return null} }
   function rm(k) { try { localStorage.removeItem(k)} catch (e) {} }
+  function js(k, d) { try { var v = ls(k); if (!v) return d; var o = JSON.parse(v); return o == null ? d : o } catch (e) { return d } }
+  function jset(k, v) { ls(k, JSON.stringify(v)) }
+  function num(k, d) { var n = parseInt(ls(k) || "", 10); return isNaN(n) ? d : n }
+  function attempts() { return num(K_ATT, 0) }
+  function coolMs(n) { return COOL[Math.min(Math.max(n, 1) - 1, COOL.length - 1)] * 60000 }
+  function tries() {
+    var t = Date.now(), a = js(K_TRIES, []), out = [], i;
+    for (i = 0; i < a.length; i++) if (t - a[i] < DAY) out.push(a[i]);
+    return out}
+  function canSend() {
+    var t = Date.now(), u = num(K_UNTIL, 0), a;
+    if (ls(K_STOP)) return { ok: false, why: "stop", left: 0 };
+    if (u > t) return { ok: false, why: "cool", left: u - t };
+    a = tries();
+    if (a.length >= CAP) return { ok: false, why: "cap", left: a[0] + DAY - t };
+    return { ok: true }}
+  function same(a, b) { return String(a).replace(/\s+/g, " ").trim().toLowerCase() === String(b).replace(/\s+/g, " ").trim().toLowerCase() }
+  function repeated(joke) { var h = js(K_HIST, []), i; for (i = 0; i < h.length; i++) if (same(h[i], joke)) return true; return false }
+  function mmss(ms) {
+    var s = Math.max(0, Math.round(ms / 1000)), m = Math.floor(s / 60), h = Math.floor(m / 60);
+    if (h > 0) return h + ":" + (m % 60 < 10 ? "0" : "") + (m % 60);
+    return (m < 10 ? "0" : "") + m + ":" + (s % 60 < 10 ? "0" : "") + (s % 60)}
+  function sheetOpen() { var s = document.getElementById("fnsheet"); return !!(s && getComputedStyle(s).display !== "none") }
+
   function dev() { var d = ls(K_DEV); if (!d) { d = Math.random().toString(36).slice(2, 10) + Date.now().toString(36); ls(K_DEV, d)} return d}
   function post(p, b) { return fetch(API + p, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(b) }).then(function (r) { return r.json()})}
   function get(p) { return fetch(API + p).then(function (r) { return r.json()})}
@@ -658,7 +691,12 @@ html[data-theme="night"] .card.subj[onclick*="goSem(2)"]::after{background:#a8b6
       + "#fnsheet .fncount{font-size:11px;color:#9c94bd;text-align:left;margin:7px 6px 0;padding:0 2px;font-variant-numeric:tabular-nums}"
       + "#fnsheet .fnjoke{margin-top:12px;padding:11px 12px;border-radius:14px;font-size:14px;line-height:1.6;text-align:right;color:#e8e3ff;"
       + "background-color:#1d1839;background-image:none;"
-      + "box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.45)}";
+      + "box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.45)}"
+      + "#fnsheet .fnatt{font-size:11.5px;line-height:1.6;color:#b9b1d8;text-align:right;margin:0 2px 7px}"
+      + "#fnsheet .fnbad{font-size:12px;line-height:1.6;color:#fca5a5;text-align:right;margin:6px 4px 0;min-height:15px}"
+      + "#fnmark{position:relative}"
+      + "#fnmark .fndot{position:absolute;top:3px;left:5px;width:7px;height:7px;border-radius:50%;background:#a78bfa;box-shadow:0 0 0 2px #FFFCF4}"
+      + "html[data-theme='night'] #fnmark .fndot{box-shadow:0 0 0 2px #2a2450}";
     document.head.appendChild(st)}
 
   /* ---- the joke: the door to the night mode is a joke, and he is the judge ----
@@ -672,23 +710,40 @@ html[data-theme="night"] .card.subj[onclick*="goSem(2)"]::after{background:#a8b6
     return s}
 
   function showForm(name) {
-    var s = box("<div class=\"fntx\"><b>قولي نكتة</b>لو عجبتني، هتاخد الوضع الليلي. ولو لأ… الله يسهّلك</div>"
+    var n = attempts() + 1;
+    var s = box("<div class=\"fntx\"><b>قولي نكتة</b>"
+      + "لو عجبتني، هتاخد الوضع الليلي. ولو لأ… الله يسهلك 😹"
+      + (n > 1 ? '<div class="fnatt">محاولة ' + n + "</div>" : "") + "</div>"
       + '<textarea id="fnjoke" maxlength="' + JOKE_MAX + '" rows="3" placeholder="اكتب/ي النكتة هنا"></textarea>'
       + '<div class="fncount"><span id="fnc">0</span>/' + JOKE_MAX + "</div>"
+      + '<div class="fnbad" id="fnbad"></div>'
       + '<button class="fnb" id="fnsend" type="button" disabled>ابعت</button>');
-    var ta = s.querySelector("#fnjoke"), b = s.querySelector("#fnsend"), c = s.querySelector("#fnc");
-    ta.oninput = function () { c.textContent = ta.value.length; b.disabled = ta.value.trim().length < 1};
+    var ta = s.querySelector("#fnjoke"), b = s.querySelector("#fnsend"), c = s.querySelector("#fnc"), er = s.querySelector("#fnbad");
+    function bad(t) { if (er) er.textContent = t || "" }
+    ta.oninput = function () { c.textContent = ta.value.length; b.disabled = ta.value.trim().length < 1; bad("") };
     ta.onkeydown = function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && ta.value.trim()) { e.preventDefault(); go()} };
-    function go() { var jk = ta.value.trim(); if (!jk) return; b.disabled = true; b.textContent = "بيتبعت…"; submit(name, jk)}
+    function go() {
+      var jk = ta.value.trim(); if (!jk) return;
+      if (!canSend().ok) { closeSheet(); openGate(name); return }
+      if (repeated(jk)) { bad("النكتة دي اتبعتت قبل كده. جرّب/ي واحدة تانية."); return }
+      b.disabled = true; b.textContent = "بيتبعت…"; submit(name, jk)}
     b.onclick = go;
     setTimeout(function () { try { ta.focus()} catch (e) {} }, 80)}
 
   function submit(name, joke) {
     ls(K_JOKE, joke);
     send(name, joke).then(function (res) {
-      if (res === "sent") { paintMark(); showSent(joke)}
-      else if (res === "approved") approvedNow();
-      else if (res === "offline") message("<b>مش قادر أوصل للسيرفر</b>اتأكد من النت وجرّب/ي تفتح اللينك تاني.");
+      if (res.st === "sent") {
+        ls(K_ATT, String(res.attempt || attempts() + 1));
+        ls(K_AT, String(Date.now()));
+        var h = js(K_HIST, []); h.push(joke); while (h.length > 3) h.shift(); jset(K_HIST, h);
+        var a = tries(); a.push(Date.now()); jset(K_TRIES, a);
+        rm(K_REPLY); rm(K_SEEN); rm(K_UNTIL);
+        paintMark(); showSent(joke)}
+      else if (res.st === "approved") approvedNow();
+      else if (res.st === "wait") { ls(K_UNTIL, String(Date.now() + (res.left || 0))); showVerdict() }
+      else if (res.st === "stopped") { ls(K_STOP, "1"); showStopped() }
+      else if (res.st === "offline") message("<b>مش قادر أوصل للسيرفر</b>اتأكد من النت وجرّب/ي تفتح اللينك تاني.");
       else message("<b>الطلب ما اتبعتش</b>حصلت مشكلة والسيرفر ما قبلش الطلب. جرّب/ي تفتح اللينك تاني بعد شوية.")})}
 
   function showSent(joke) {
@@ -705,7 +760,8 @@ html[data-theme="night"] .card.subj[onclick*="goSem(2)"]::after{background:#a8b6
         clearInterval(watch); watch = null; return}
       check().then(function (st) {
         if (st === "approved") { clearInterval(watch); watch = null; approvedNow()}
-        else if (st === "denied") { clearInterval(watch); watch = null; message("<b>الطلب اترفض</b>صاحب التطبيق ما وافقش على الطلب ده."); paintMark()}
+        else if (st === "denied") { clearInterval(watch); watch = null; showVerdict() }
+        else if (st === "stopped") { clearInterval(watch); watch = null; showStopped() }
       })}, 7000)}
 
   function message(html, extraLabel, extraAction) {
@@ -717,11 +773,102 @@ html[data-theme="night"] .card.subj[onclick*="goSem(2)"]::after{background:#a8b6
     var a = document.getElementById("fnalt");
     if (a) a.onclick = function () { if (extraAction) extraAction()}}
 
+  /* ---- the verdict, and the door back ----
+     A rejection is not the end of the queue: he says why when he has something to say, and the
+     door opens again after a wait that grows with every attempt. When the gate hands over
+     next_try_at, that clock wins; the local ladder is only the copy for a gate that says nothing. */
+  function verdictOf(r) {
+    var rep = (r && r.reply) ? String(r.reply) : "", u = 0;
+    ls(K_REPLY, rep);
+    if (r && r.attempt) ls(K_ATT, String(r.attempt));
+    if (r && r.next_try_at) { u = Number(r.next_try_at) || 0; if (u && u < 1e12) u *= 1000 }
+    if (!u) u = Date.now() + coolMs(attempts() || 1);
+    ls(K_UNTIL, String(u));
+    rm(K_REQ); rm(K_SEEN)}
+
+  function openGate(name) {
+    if (approved()) { sheet("<b>الوضع الليلي شغال عندك</b>السويتش فوق في الهيدر.", "تمام", null); return }
+    var c = canSend();
+    if (c.why === "stop") return showStopped();
+    if (c.why === "cool" || c.why === "cap") return showVerdict();
+    if ((ls(K_REPLY) || "") && ls(K_SEEN) !== "1") return showVerdict();
+    showForm(name)}
+
+  function showVerdict() {
+    var rep = ls(K_REPLY) || "", n = attempts();
+    ls(K_SEEN, "1");
+    var s = box('<div class="fntx"><b>الطلب اترفض</b>'
+      + (rep ? "صاحب التطبيق رد على نكتتك:" : "صاحب التطبيق ما وافقش على الطلب ده.")
+      + (rep ? "" : (n > 1 ? " الباب مش مقفول، جرّب/ي بنكتة تانية." : "")) + "</div>"
+      + (rep ? '<div class="fnjoke">' + esc(rep) + "</div>" : "")
+      + '<button class="fnb" id="fnretry" type="button">جرّب بنكتة تانية</button>'
+      + '<button class="fnb fnalt" id="fnok" type="button">تمام</button>');
+    var r = s.querySelector("#fnretry"), ok = s.querySelector("#fnok");
+    ok.onclick = function () { closeSheet(); paintMark() };
+    r.onclick = function () { if (r.disabled) return; closeSheet(); showForm("") };
+    if (vtick) { clearInterval(vtick); vtick = null }
+    vtick = setInterval(function () {
+      if (!sheetOpen()) { clearInterval(vtick); vtick = null; paintMark(); return }
+      paintVerdict(r) }, 1000);
+    paintVerdict(r);
+    paintMark()}
+
+  function paintVerdict(r) {
+    if (!r) return;
+    var c = canSend();
+    if (c.why === "stop") { r.disabled = true; r.textContent = "الطلب مقفول" }
+    else if (c.why === "cap") { r.disabled = true; r.textContent = "ترجع بعد " + mmss(c.left) }
+    else if (c.why === "cool") { r.disabled = true; r.textContent = "استنى " + mmss(c.left) }
+    else { r.disabled = false; r.textContent = "جرّب بنكتة تانية" }}
+
+  function showStopped() {
+    box('<div class="fntx"><b>الطلب اتقفل</b>صاحب التطبيق قفل الطلب ده، ومش هينفع تبعت/ي تاني من الجهاز ده.</div>'
+      + '<button class="fnb" id="fnok" type="button">تمام</button>');
+    var b = document.getElementById("fnok");
+    if (b) b.onclick = closeSheet;
+    paintMark()}
+
+  /* the marker has four things to say, and it says the one that is true now */
+  function markState() {
+    if (approved()) return { locked: false, icon: ICON_OPEN, label: "الوضع شغال", aria: "الوضع الليلي شغال عندك" };
+    if (ls(K_STOP) || ls(K_REQ)) return { locked: true, icon: ICON_SHUT, label: "مقفول", aria: "الطلب اتبعت" };
+    var c = canSend();
+    if (c.why === "cap") return { locked: false, icon: ICON_OPEN, label: "بكرة", aria: "محاولاتك النهاردة خلصت" };
+    if (c.why === "cool") return { locked: false, icon: ICON_OPEN, label: "استنى", aria: "ممكن تبعت/ي تاني بعد شوية" };
+    if ((ls(K_REPLY) || "") && ls(K_SEEN) !== "1") return { locked: false, icon: ICON_OPEN, label: "فيه رد", dot: true, aria: "صاحب التطبيق رد على نكتتك" };
+    if (attempts() > 0) return { locked: false, icon: ICON_OPEN, label: "جرّب تاني", aria: "ابعت نكتة تانية" };
+    return { locked: false, icon: ICON_OPEN, label: "اضغط هنا", aria: "اطلب الوضع الليلي" }}
+
   function approvedNow() {
-    box('<div class="fntx"><b>تمت الموافقة على أن الوضع الليلي يشتغل عندك</b>دوس/ي على الزرار وهنعيد تحميل الصفحة عشان الثيم ينزل.</div>'
+    var msg = ls(K_REPLY) || "";
+    var tail = "دوس/ي على الزرار وهنعيد تحميل الصفحة عشان الثيم ينزل.";
+    box('<div class="fntx"><b>تمت الموافقة على أن الوضع الليلي يشتغل عندك</b>'
+      + (msg ? "صاحب التطبيق بعتلك رسالة:" : tail)
+      + "</div>"
+      + (msg ? '<div class="fnjoke">' + esc(msg) + "</div>" : "")
+      + (msg ? '<div class="fnatt">' + tail + "</div>" : "")
       + '<button class="fnb" id="fnok" type="button">تمام، شغّله</button>');
     var b = document.getElementById("fnok");
-    if (b) b.onclick = function () { location.reload()}}
+    if (b) b.onclick = function () { location.reload() };
+    if (msg) { ls(K_NOTE, "1"); rm(K_REQ) }}
+
+  /* an approval can be followed by a message minutes later: one quiet look on open until it
+     lands or the request is old enough to let go. A message is an extra, never a condition. */
+  function noteCheck() {
+    var rid = ls(K_REQ);
+    if (!rid || ls(K_NOTE) === "1") return;
+    if (num(K_AT, 0) && Date.now() - num(K_AT, 0) > 3 * DAY) { rm(K_REQ); return }
+    get("/req/" + encodeURIComponent(rid) + "?dev=" + encodeURIComponent(dev()))
+      .then(function (r) {
+        if (r && r.status === "approved" && r.reply) { ls(K_REPLY, String(r.reply)); showNote(r.reply) }
+      }).catch(function () {})}
+
+  function showNote(t) {
+    box('<div class="fntx"><b>رسالة من صاحب التطبيق</b>مع الموافقة على الوضع الليلي:</div>'
+      + '<div class="fnjoke">' + esc(t) + "</div>"
+      + '<button class="fnb" id="fnok" type="button">تمام</button>');
+    var b = document.getElementById("fnok");
+    if (b) b.onclick = function () { ls(K_NOTE, "1"); rm(K_REQ); closeSheet() }}
 
   /* ---- the link: ?night=1 (or #night), optionally with &n=<a name to show the owner> ---- */
   function wantsLink() {
@@ -743,14 +890,16 @@ html[data-theme="night"] .card.subj[onclick*="goSem(2)"]::after{background:#a8b6
     if (who.length < 2) who = "وضع ليلي — جهاز " + dev().slice(0, 6);
     return post("/req", { name: who, note: joke, dev: dev(), app: APP })
       .then(function (r) {
-        if (r && r.id) { ls(K_REQ, r.id); return "sent"}
-        if (r && r.status === "approved" && r.tok) { take(r.tok); return "approved"}
-        return "failed"})
-      .catch(function () { return "offline"})}
+        if (r && r.id) { ls(K_REQ, r.id); return { st: "sent", id: r.id, attempt: r.attempt } }
+        if (r && r.status === "approved" && r.tok) { take(r.tok); return { st: "approved" } }
+        if (r && r.status === "wait") return { st: "wait", left: (Number(r.retry_after) || 0) * 1000 }
+        if (r && r.status === "stopped") return { st: "stopped" }
+        return { st: "failed"}})
+      .catch(function () { return { st: "offline" }})}
 
   function take(tok) {
     ls(K_ACC, tok);
-    rm(K_REQ);
+    /* the id stays: an approval can carry a message from him, and it arrives after the key */
     ls(K_TH, "night");
     document.documentElement.setAttribute("data-theme", "night")}
 
@@ -761,12 +910,13 @@ html[data-theme="night"] .card.subj[onclick*="goSem(2)"]::after{background:#a8b6
     return get("/req/" + encodeURIComponent(rid) + "?dev=" + encodeURIComponent(dev()))
       .then(function (r) {
         if (!r) return "none";
-        if (r.status === "approved" && r.tok) { take(r.tok); return "approved"}
+        if (r.status === "approved" && r.tok) { if (r.reply) ls(K_REPLY, String(r.reply)); take(r.tok); return "approved"}
         /* approved, but the gate did not hand this device a key: the key is minted for the device
            that asked, so a different one gets the verdict and no key. Keep the request and say so
            instead of throwing it away - a dropped approval is exactly how a yes turns into nothing. */
         if (r.status === "approved") return "approved-nokey";
-        if (r.status === "denied") { rm(K_REQ); paintMark(); return "denied"}
+        if (r.status === "denied") { verdictOf(r); return "denied"}
+        if (r.status === "stopped") { ls(K_STOP, "1"); rm(K_REQ); return "stopped"}
         if (r.status === "pending") return "pending";
         rm(K_REQ); paintMark(); return "none"})
       .catch(function () { return "offline"})}
@@ -787,28 +937,29 @@ html[data-theme="night"] .card.subj[onclick*="goSem(2)"]::after{background:#a8b6
     /* ?night=reset: the night state on this device only - never the study progress, which lives
        under its own key. For a clean start after a request went wrong. */
     if (reset) {
-      [K_ACC, K_REQ, K_JOKE, K_TH, K_DEV].forEach(function (k) { rm(k)});
+      [K_ACC, K_REQ, K_JOKE, K_TH, K_DEV, K_ATT, K_TRIES, K_HIST, K_AT, K_UNTIL, K_REPLY, K_SEEN, K_STOP].forEach(function (k) { rm(k)});
       document.documentElement.removeAttribute("data-theme");
       message("<b>اتمسحت حالة الوضع الليلي من الجهاز ده</b>تقدم المذاكرة زي ما هو. اضغط/ي العلامة في الرئيسية عشان تبعت طلب جديد.");
       return}
     if (approved()) {
-      verify(); mount();
+      verify(); mount(); noteCheck();
       if (link.on) sheet("<b>الوضع الليلي شغال عندك</b>اللينك ده اتفعّل قبل كده على الجهاز ده، والسويتش موجود فوق في الهيدر.", "تمام", null);
       return}
     if (ls(K_REQ)) {
       /* one question to the gate on every open, link or not: the answer decides the screen */
       check().then(function (st) {
         if (st === "approved") { approvedNow(); return}
-        if (st === "denied") { message("<b>الطلب اترفض</b>صاحب التطبيق ما وافقش على الطلب ده."); return}
+        if (st === "denied") { showVerdict(); return}
+        if (st === "stopped") { showStopped(); return}
         if (st === "approved-nokey") {
           message("<b>الموافقة وصلت، بس المفتاح لسه ما وصلش</b>الموافقة بتتسلّم للجهاز اللي بعت الطلب. اقفل التطبيق وافتحه تاني بعد شوية، ولو فضلت كده ابعت/ي طلب جديد.",
-            "ابعت طلب جديد", function () { rm(K_REQ); showForm("")});
+            "ابعت طلب جديد", function () { rm(K_REQ); openGate("")});
           return}
         if (st === "pending") { if (link.on) showSent(ls(K_JOKE) || ""); return}
         /* the gate does not know this request any more: start over from the link */
-        if (link.on) showForm(link.name)});
+        if (link.on) openGate(link.name)});
       return}
-    if (link.on) { showForm(link.name); return}
+    if (link.on) { openGate(link.name); return}
   }
 
   /* ---- the switch, put into whatever header the screen drew ----
@@ -866,17 +1017,17 @@ html[data-theme="night"] .card.subj[onclick*="goSem(2)"]::after{background:#a8b6
       m.id = "fnmark";
       m.type = "button";
       m.className = "fnmark";
-      m.onclick = function () { if (!m.classList.contains("locked")) showForm("")};
+      m.onclick = function () { if (!m.classList.contains("locked")) openGate("")};
       app.insertBefore(m, app.firstChild)} else if (m.parentNode !== app) {
       app.insertBefore(m, app.firstChild)}
     paintMark()}
   function paintMark() {
     var m = document.getElementById("fnmark");
     if (!m) return;
-    var closed = !!ls(K_REQ);
-    m.className = "fnmark" + (closed ? " locked" : "");
-    m.innerHTML = (closed ? ICON_SHUT : ICON_OPEN) + "<span>" + (closed ? "مقفول" : "اضغط هنا") + "</span>";
-    m.setAttribute("aria-label", closed ? "الطلب اتبعت" : "اطلب الوضع الليلي")}
+    var st = markState();
+    m.className = "fnmark" + (st.locked ? " locked" : "");
+    m.innerHTML = st.icon + "<span>" + st.label + "</span>" + (st.dot ? '<i class="fndot"></i>' : "");
+    m.setAttribute("aria-label", st.aria)}
 
   window.FN = { approved: approved, night: isNight, toggle: toggle, switchHtml: switchHtml, setNight: setNight, mount: mount };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot()})();
