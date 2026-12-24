@@ -1,11 +1,11 @@
 {
  "build": "2026-12-24T0040",
- "total": 92,
- "bytes": 6154304,
+ "total": 93,
+ "bytes": 6174647,
  "files": {
   "15-sem2-core.js": {
-   "sha1": "a36573199e3ff6097f79f1d8b4a326abf09dee4c",
-   "bytes": 49769
+   "sha1": "0769a1d0d260623cfb088e374041bfca2a44049b",
+   "bytes": 53754
   },
   "16-sem2-path2-1.js": {
    "sha1": "ac2c2fb13195cd2f1a8427c1af9f1e93f60b3f23",
@@ -18,6 +18,10 @@
   "README.md": {
    "sha1": "3ff308f54d8e1090a2c415a18d3bf82f2169a795",
    "bytes": 13
+  },
+  "access.js": {
+   "sha1": "35b9520dcc6df7fba5619a5fac862d838a8c6a03",
+   "bytes": 16139
   },
   "apple-touch-icon.png": {
    "sha1": "b6e540d04ed29b43d847d268a47f6cf7bb576fc0",
@@ -32,8 +36,8 @@
    "bytes": 240
   },
   "content-manifest.json": {
-   "sha1": "b44fb1ef9d6887aaf0a996de615ac975ea82f6f8",
-   "bytes": 5308
+   "sha1": "727a90950bf04346891c648c68d1b676e7a84c81",
+   "bytes": 5256
   },
   "content-sync.js": {
    "sha1": "9d5d987d887311b82d402647f01b767fc6d1f159",
@@ -88,8 +92,8 @@
    "bytes": 684
   },
   "index.html": {
-   "sha1": "99f062333bc2a3af0121e5d46714705827ec7932",
-   "bytes": 1210490
+   "sha1": "b813b4b761fba8c69d79026c0cb288528fe96f30",
+   "bytes": 1210761
   },
   "main/sem2-phys-3.js": {
    "sha1": "dc8ede95d981eb6af93dbe264b28eab8053dc850",
@@ -364,7 +368,7 @@
    "bytes": 27397
   },
   "sw.js": {
-   "sha1": "c709f8bc61c7053be400c7e93bb8eabdb255899a",
+   "sha1": "5ec90678189b42298d841ca7a34647a4904df515",
    "bytes": 11700
   },
   "wool-night.png": {
