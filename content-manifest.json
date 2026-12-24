@@ -1,12 +1,12 @@
 {
- "build": "2026-12-24T0715",
- "note": "lecture list: a الرئيسية control back to the main screen, and the header stays on screen while the list scrolls",
+ "build": "2026-12-24T0730",
+ "note": "back: one level per press, each list put back where it was (lecture 12 returns to lecture 12), no extra button, header stays on screen",
  "count": 70,
  "files": [
   {
    "f": "15-sem2-core.js",
-   "h": "78817a21ac",
-   "b": 52831
+   "h": "0769a1d0d2",
+   "b": 53754
   },
   {
    "f": "16-sem2-path2-1.js",

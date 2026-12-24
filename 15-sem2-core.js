@@ -585,66 +585,90 @@ try { if (typeof window.render === "function") window.render(); } catch (e) {}
   } catch (e) {}
 })();
 
-/* A way back to the main screen from the lecture list.
-   Before this, the only way up from a subject's lecture list was the small "Subjects" line at the
-   top of the header, and the header scrolled away with the list - a subject with fifteen lectures
-   left nothing on screen to go back with. This adds a الرئيسية control to that screen that goes
-   straight to the main screen, and keeps the header in place while the list scrolls so both ways up
-   (one step back to the subjects, or home) are always in reach. It touches that one screen only:
-   every other screen's header is left exactly as it was. */
+/* Going back out of a lecture, one level per press.
+   The phone's back button and the app's own back lines already step one level at a time
+   (lecture -> its lecture list -> the subjects of its semester -> the semesters -> the main screen).
+   What they did not do was put a screen back where it was: leaving lecture 12 of a seventeen-lecture
+   subject returned to the top of that list, so the lecture you were on was gone. This keeps each
+   list's position and puts it back on the way up:
+
+     lecture list  -> back to the lecture you opened from it
+     subjects list -> back to the subject you came out of
+     semesters     -> back to the semester you came out of
+
+   A subject opened fresh from the main screen or the subjects list still starts at the top: that is
+   a new visit, not a return. Nothing was added to any screen, and the header now stays in place
+   while a long list scrolls under it. */
 (function () {
   try {
-    if (window.__facHome) return;
-    window.__facHome = 1;
+    if (window.__facBack) return;
+    window.__facBack = 1;
 
     var st = document.createElement("style");
-    st.id = "fac-home-css";
-    st.textContent =
-      "#hdr{position:sticky;top:0;z-index:60}" +
-      "#hdr .facnavrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 4px}" +
-      "#hdr .facnavrow .back{margin:0;padding:0}" +
-      ".fachome{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.2);" +
-        "border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;padding:5px 12px 5px 10px;" +
-        "font:inherit;font-size:12.5px;font-weight:800;line-height:1.5;cursor:pointer;direction:rtl;" +
-        "-webkit-tap-highlight-color:transparent;flex:none}" +
-      ".fachome svg{width:15px;height:15px;flex:none}" +
-      ".fachome:active{transform:scale(.96)}";
+    st.id = "fac-back-css";
+    st.textContent = "#hdr{position:sticky;top:0;z-index:60}";
     (document.head || document.documentElement).appendChild(st);
 
-    var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" ' +
-      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<path d="M3.4 10.7 12 3.6l8.6 7.1"/><path d="M5.9 9.7V20h12.2V9.7"/>' +
-      '<path d="M9.9 20v-5.3h4.2V20"/></svg>';
-
-    function addHome() {
-      var hdr = document.getElementById("hdr");
-      if (!hdr) return;
-      var back = hdr.querySelector(".back");
-      if (!back || hdr.querySelector(".fachome")) return;
-      var row = document.createElement("div");
-      row.className = "facnavrow";
-      hdr.insertBefore(row, hdr.firstChild);
-      row.appendChild(back);
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "fachome";
-      b.setAttribute("aria-label", "الرجوع للشاشة الرئيسية");
-      b.innerHTML = ICON + "<span>الرئيسية</span>";
-      b.onclick = function () { if (typeof goHome === "function") goHome(); };
-      row.appendChild(b);
+    function curKey() {
+      try { return (typeof cur === "undefined" || cur === null) ? "home" : String(cur); }
+      catch (e) { return "home"; }
+    }
+    /* the subject a lecture id belongs to. Not "strip the trailing digits": two Semester 2 subjects
+       carry a digit of their own (path2, phys2), so the subject is the longest known id that the
+       lecture id starts with and that leaves only digits behind. */
+    function subjOf(lid) {
+      var s = String(lid || ""), keys = [], best = null, i;
+      try { for (var k in SUBJECTS) keys.push(k); } catch (e) {}
+      try { if (window.SEM2 && SEM2.subjects) for (var k2 in SEM2.subjects) keys.push(k2); } catch (e) {}
+      for (i = 0; i < keys.length; i++) {
+        var key = keys[i];
+        if (s.indexOf(key) === 0 && /^[0-9]+$/.test(s.slice(key.length)) && (!best || key.length > best.length)) best = key;
+      }
+      return best || s.replace(/[0-9]+$/, "");
+    }
+    function isList(s) { return typeof s === "string" && s.indexOf("subj:") === 0; }
+    function isSem(s) { return s === "sem1" || s === "sem2"; }
+    function isLecture(s) {
+      return typeof s === "string" && s !== "home" && s !== "plan" && s !== "lab" &&
+        !isList(s) && !isSem(s);
+    }
+    function semOf(subj) {
+      try { return (window.SEM2 && SEM2.subjects && SEM2.subjects[subj]) ? 2 : 1; } catch (e) { return 1; }
+    }
+    /* to is one level up from from */
+    function stepsUp(to, from) {
+      if (!to || !from || to === from) return false;
+      if (isList(to) && isLecture(from) && subjOf(from) === to.slice(5)) return true;
+      if (isSem(to) && isList(from) && ("sem" + semOf(from.slice(5))) === to) return true;
+      if (to === "home" && isSem(from)) return true;
+      return false;
+    }
+    function later(fn) {
+      if (window.requestAnimationFrame) requestAnimationFrame(fn); else setTimeout(fn, 16);
     }
 
-    var p = window.picker;
-    if (typeof p === "function") {
-      window.picker = function () {
-        var r = p.apply(this, arguments);
-        try { addHome(); } catch (e) {}
-        return r;
-      };
-    } else if (window.MutationObserver) {
-      /* picker is defined above this block, so this is only a safety net */
-      var hdrEl = document.getElementById("hdr");
-      if (hdrEl) new MutationObserver(addHome).observe(hdrEl, { childList: true });
-    }
+    var pos = {}, prevScreen = null;
+
+    var R = window.render;
+    if (typeof R !== "function") return;
+    window.render = function () {
+      var from = prevScreen, y = window.scrollY, to;
+      var r = R.apply(this, arguments);
+      try {
+        to = curKey();
+        /* remember where the screen we are leaving was */
+        if (from && from !== to && (isList(from) || isSem(from) || from === "home")) {
+          pos[from] = y;
+        }
+        /* coming back up into a screen we left: put it back where it was. Deferred, because the
+           navigation that called us scrolls to the top after render returns. */
+        if (stepsUp(to, from) && pos[to] != null && pos[to] > 0) {
+          var target = pos[to];
+          later(function () { window.scrollTo(0, target); });
+        }
+      } catch (e) {}
+      prevScreen = to || curKey();
+      return r;
+    };
   } catch (e) {}
 })();
