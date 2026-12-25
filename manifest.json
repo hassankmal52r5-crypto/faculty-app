@@ -1,7 +1,7 @@
 {
- "build": "2026-12-24T0040",
+ "build": "2026-12-25T1630",
  "total": 93,
- "bytes": 6174647,
+ "bytes": 6177121,
  "files": {
   "15-sem2-core.js": {
    "sha1": "0769a1d0d260623cfb088e374041bfca2a44049b",
@@ -20,8 +20,8 @@
    "bytes": 13
   },
   "access.js": {
-   "sha1": "35b9520dcc6df7fba5619a5fac862d838a8c6a03",
-   "bytes": 16139
+   "sha1": "f118765e8f8110148d478aad3b1a1204b95da394",
+   "bytes": 17456
   },
   "apple-touch-icon.png": {
    "sha1": "b6e540d04ed29b43d847d268a47f6cf7bb576fc0",
@@ -92,8 +92,8 @@
    "bytes": 684
   },
   "index.html": {
-   "sha1": "b813b4b761fba8c69d79026c0cb288528fe96f30",
-   "bytes": 1210761
+   "sha1": "7409f07f11143a1d9108e5271bfcb92405e328ad",
+   "bytes": 1211918
   },
   "main/sem2-phys-3.js": {
    "sha1": "dc8ede95d981eb6af93dbe264b28eab8053dc850",

@@ -120,6 +120,8 @@
       + "#m3g button:disabled{opacity:.6}"
       + "#m3g .msg{min-height:20px;font-size:13px;margin-top:11px;color:#b91c1c}"
       + "#m3g .ok{color:#047857}"
+      + "#m3g .m3rep{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#f5f3ff;border:1px solid #ddd6fe;text-align:start;font-size:13.5px;line-height:1.7;color:#312e5f;overflow-wrap:anywhere;white-space:pre-wrap;max-height:227px;max-height:min(227px,40vh);overflow:auto;-webkit-overflow-scrolling:touch}"
+      + "#m3g .m3rep b{display:block;font-size:11.5px;color:#6d28d9;font-weight:800;margin-bottom:4px}"
       + "#m3g .small{font-size:11.5px;color:#9ca3af;margin-top:14px}";
     return s;
   }
@@ -181,6 +183,16 @@
 
   /* the token is held until تمام is pressed, so nothing opens behind the screen */
   var pendingTok = "";
+  /* one line the owner may send with the approval; shown as text, never as markup */
+  var lastReply = "";
+  function takeReply(r) {
+    try {
+      var v = r && r.reply;
+      if (typeof v !== "string") return;
+      v = v.replace(/^\s+|\s+$/g, "");
+      if (v) lastReply = v.slice(0, 400);
+    } catch (e) {}
+  }
 
   function accepted(kind, tok) {
     if (kind === "welcome") { welcomeCard(); return; }
@@ -189,6 +201,20 @@
        screen existed never had the lock class put on, and the screen must hold it out either way */
     if (host.className.indexOf("m3lock") < 0) host.className += " m3lock";
     show(kind === "code" ? "accepted-code" : (kind === "welcome" ? "accepted-welcome" : "accepted"));
+    if (lastReply && wrap) {
+      var bb = wrap.querySelector("#m3gb"), btn = wrap.querySelector("#m3gdone");
+      if (bb) {
+        var d = document.createElement("div");
+        d.className = "m3rep";
+        var lb = document.createElement("b");
+        lb.textContent = "رسالة من صاحب التطبيق:";
+        var tx = document.createElement("span");
+        tx.textContent = lastReply;
+        d.appendChild(lb);
+        d.appendChild(tx);
+        if (btn) bb.insertBefore(d, btn); else bb.appendChild(d);
+      }
+    }
   }
 
   /* The card an already-activated device meets: the app stays visible behind it, dimmed, and the
@@ -234,7 +260,7 @@
     btn.disabled = true; btn.textContent = "بيتبعت…";
     post("/req", { name: n, note: why, dev: dev(), app: APP }).then(function (r) {
       if (r && r.id) { ls(RQ, r.id); show("wait"); poll(); }
-      else if (r && r.status === "approved" && r.tok) { accepted("req", r.tok); }
+      else if (r && r.status === "approved" && r.tok) { takeReply(r); accepted("req", r.tok); }
       else { btn.disabled = false; btn.textContent = "اطلب الدخول"; m.textContent = "حصلت مشكلة، جرب تاني"; }
     }).catch(function () {
       btn.disabled = false; btn.textContent = "اطلب الدخول"; m.textContent = "مش قادر أوصل للسيرفر";
@@ -250,6 +276,7 @@
         .then(function (r) { return r.json(); })
         .then(function (r) {
           if (!r) return;
+          takeReply(r);
           if (r.status === "approved" && r.tok) { clearInterval(timer); accepted("req", r.tok); }
           else if (r.status === "denied") { clearInterval(timer); show("denied"); }
         }).catch(function () {});
